@@ -1,0 +1,73 @@
+{
+ "rules": {
+  "rules": {
+   "display_name": "Rules",
+   "threshold": 1.136215,
+   "april_false_alarms": 1,
+   "april_counted_weeks": 2.766865,
+   "april_false_alarms_per_week": 0.36142,
+   "rule_check_18_april": {
+    "id": "m3-f1",
+    "type": "air_leak",
+    "warned": true,
+    "first_alarm": "2020-04-18 00:32",
+    "lead_time_hours": -0.533333
+   },
+   "rule_check_independent": true
+  },
+  "anomaly": {
+   "display_name": "Anomaly model",
+   "threshold": 0.682019,
+   "april_false_alarms": 2,
+   "april_counted_weeks": 2.766865,
+   "april_false_alarms_per_week": 0.72284,
+   "rule_check_18_april": {
+    "id": "m3-f1",
+    "type": "air_leak",
+    "warned": false,
+    "first_alarm": null,
+    "lead_time_hours": null
+   },
+   "rule_check_independent": true
+  },
+  "early": {
+   "display_name": "Early warning",
+   "threshold": 0.989553,
+   "april_false_alarms": 2,
+   "april_counted_weeks": 2.766865,
+   "april_false_alarms_per_week": 0.72284,
+   "rule_check_18_april": {
+    "id": "m3-f1",
+    "type": "air_leak",
+    "warned": true,
+    "first_alarm": "2020-04-16 02:36",
+    "lead_time_hours": 45.4
+   },
+   "rule_check_independent": false
+  }
+ },
+ "code_version": "src-59a085bda6ab",
+ "periods": {
+  "fit": [
+   "2020-02-01 00:00",
+   "2020-04-01 00:00"
+  ],
+  "threshold": [
+   "2020-04-01 00:00",
+   "2020-05-01 00:00"
+  ]
+ },
+ "alarm_rule": {
+  "persistence_min": 10,
+  "quiet_min": 60,
+  "max_gap_min": 60,
+  "horizon_h": 48,
+  "target_false_alarms_per_week": 1.0
+ },
+ "data": {
+  "fit_minutes": 73638,
+  "threshold_minutes": 33268,
+  "early_positive_minutes": 3962,
+  "early_negative_minutes": 101528
+ }
+}

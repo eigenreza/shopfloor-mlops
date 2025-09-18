@@ -1,0 +1,9 @@
+# Infrastructure: {{ plant_name }}
+
+- `modules/azure_platform`: resource group, App Service plan F1, Linux web app with managed identity, IoT hub (Free tier).
+- `modules/databricks_env`: schema, volumes, grants and a secret scope per environment.
+- `modules/github_repo`: environments, protection rules, variables, the one repository secret.
+- `modules/key_vault`: pattern only, disabled by the cost guard.
+- `policy/`: the cost guard and its tests.
+
+Bootstrap once with `az login`, keep one Terraform state per environment ({{ environments }}) for `{{ github_repository }}` (a remote, locked backend in a team), and run the cost guard on every plan before applying. Subscription: `{{ azure_subscription_id }}`, region `{{ azure_location }}`.

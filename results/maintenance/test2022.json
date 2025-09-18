@@ -1,0 +1,128 @@
+{
+ "set": "test2022",
+ "scoring_number": 1,
+ "rescore_reason": null,
+ "code_version": "src-59a085bda6ab",
+ "minutes": 117682,
+ "period": [
+  "2022-04-28 12:33",
+  "2022-07-28 12:24"
+ ],
+ "approaches": {
+  "rules": {
+   "failures_warned": 1,
+   "failures_total": 2,
+   "warned_text": "1 of 2",
+   "median_lead_time_hours": -1.276667,
+   "false_alarms": 0,
+   "counted_weeks": 10.603175,
+   "false_alarms_per_week": 0.0,
+   "alarm_minutes": 0,
+   "alarm_minutes_per_week": 0.0,
+   "share_in_alarm": 0.0,
+   "per_failure": [
+    {
+     "id": "m2-f1",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2022-06-04 11:36:00",
+     "lead_time_hours": -1.276667
+    },
+    {
+     "id": "m2-f2",
+     "type": "oil_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    }
+   ],
+   "display_name": "Rules",
+   "threshold": 1.136215,
+   "false_alarms_per_week_interval_95": [
+    0.0,
+    0.0
+   ],
+   "alarms": [
+    {
+     "start": "2022-06-04 11:36",
+     "end": "2022-06-04 13:04"
+    }
+   ]
+  },
+  "anomaly": {
+   "failures_warned": 1,
+   "failures_total": 2,
+   "warned_text": "1 of 2",
+   "median_lead_time_hours": -1.476667,
+   "false_alarms": 0,
+   "counted_weeks": 10.603175,
+   "false_alarms_per_week": 0.0,
+   "alarm_minutes": 0,
+   "alarm_minutes_per_week": 0.0,
+   "share_in_alarm": 0.0,
+   "per_failure": [
+    {
+     "id": "m2-f1",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2022-06-04 11:48:00",
+     "lead_time_hours": -1.476667
+    },
+    {
+     "id": "m2-f2",
+     "type": "oil_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    }
+   ],
+   "display_name": "Anomaly model",
+   "threshold": 0.682019,
+   "false_alarms_per_week_interval_95": [
+    0.0,
+    0.0
+   ],
+   "alarms": [
+    {
+     "start": "2022-06-04 11:48",
+     "end": "2022-06-04 15:08"
+    }
+   ]
+  },
+  "early": {
+   "failures_warned": 0,
+   "failures_total": 2,
+   "warned_text": "0 of 2",
+   "median_lead_time_hours": null,
+   "false_alarms": 0,
+   "counted_weeks": 10.603175,
+   "false_alarms_per_week": 0.0,
+   "alarm_minutes": 0,
+   "alarm_minutes_per_week": 0.0,
+   "share_in_alarm": 0.0,
+   "per_failure": [
+    {
+     "id": "m2-f1",
+     "type": "air_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    },
+    {
+     "id": "m2-f2",
+     "type": "oil_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    }
+   ],
+   "display_name": "Early warning",
+   "threshold": 0.989553,
+   "false_alarms_per_week_interval_95": [
+    0.0,
+    0.0
+   ],
+   "alarms": []
+  }
+ }
+}

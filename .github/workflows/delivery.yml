@@ -1,0 +1,126 @@
+name: delivery
+
+# Tests every change in a temporary test environment, runs the audit check, then deploys to
+# prod after a required reviewer approves the protected prod environment.
+on:
+  push:
+    branches: [main]
+    # the site is built and published by publish.yml; site and README changes deploy nothing here
+    paths-ignore: ["web/**", "README.md"]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit or tag to deploy (rollback = an earlier one)
+        required: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: databricks
+  cancel-in-progress: false
+
+env:
+  DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+
+jobs:
+  test-environment:
+    runs-on: ubuntu-latest
+    environment: test
+    env:
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      BUNDLE_VAR_warehouse_id: ${{ vars.SFM_WAREHOUSE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: databricks/setup-cli@v1.27.0
+      - run: pip install -e ".[cloud,ml,dev]" -r requirements/ci.txt dbt-databricks
+      - name: Empty the test environment (tables and landing files of earlier runs)
+        env:
+          SFM_WAREHOUSE_ID: ${{ vars.SFM_WAREHOUSE_ID }}
+        run: |
+          python -m sfm.ops.cloud reset-schema --schema sfm_test
+          databricks fs rm -r dbfs:/Volumes/workspace/sfm_test/raw/landing || true
+          databricks fs rm -r dbfs:/Volumes/workspace/sfm_test/raw/_checkpoints || true
+      - name: Deploy bundle to sfm_test
+        run: databricks bundle deploy -t test --var warehouse_id=${{ vars.SFM_WAREHOUSE_ID }}
+      - name: Load fixture data into the test volume and run the pipeline
+        run: |
+          python -m sfm.ops.cloud fixture-load --volume /Volumes/workspace/sfm_test/raw
+          databricks bundle run -t test telemetry --refresh-all
+      - name: dbt build on the warehouse
+        working-directory: dbt
+        env:
+          SFM_DBT_TARGET: databricks
+          SFM_SCHEMA: sfm_test
+          SFM_WAREHOUSE_HTTP_PATH: ${{ vars.SFM_WAREHOUSE_HTTP_PATH }}
+        run: dbt build --profiles-dir .
+      - name: Integration tests against sfm_test
+        env:
+          SFM_WAREHOUSE_ID: ${{ vars.SFM_WAREHOUSE_ID }}
+        run: pytest tests/databricks -m databricks
+      - name: Tear down test resources
+        if: always()
+        run: |
+          databricks bundle destroy -t test --auto-approve --var warehouse_id=${{ vars.SFM_WAREHOUSE_ID }}
+          databricks fs rm -r dbfs:/Volumes/workspace/sfm_test/raw/landing || true
+
+  audit-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]" -r requirements/agents.txt
+      - name: Audit this platform (new high-severity findings fail the check)
+        run: python -m sfm.audit.gate --repo . --skip-examples --fail-on-new-high
+
+  prod:
+    needs: [test-environment, audit-check]
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      BUNDLE_VAR_warehouse_id: ${{ vars.SFM_WAREHOUSE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: databricks/setup-cli@v1.27.0
+      - run: pip install -e ".[cloud,ml]" "mlflow>=3"
+      - name: Deploy bundle to sfm_prod
+        run: >-
+          databricks bundle deploy -t prod
+          --var warehouse_id=${{ vars.SFM_WAREHOUSE_ID }}
+          --var champion_version=${{ vars.SFM_CHAMPION_VERSION }}
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build API package (code and models from the registry)
+        env:
+          MLFLOW_TRACKING_URI: databricks
+          MLFLOW_REGISTRY_URI: databricks-uc
+          SFM_MODEL_PREFIX: workspace.sfm_prod.
+        run: python -m sfm.ops.cloud api-package --out api-package
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: shopfloor-mlops
+          package: api-package
+      - name: Record the deployment
+        run: python -m sfm.ops.record_deployment --ref "${{ inputs.ref || github.sha }}"

@@ -1,0 +1,19 @@
+bundle:
+  name: {{ project_slug }}
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    description: Environment schema (owned by Terraform)
+
+targets:
+{%- for env in environments.split(',') %}
+  {{ env.strip() }}:
+    mode: {{ 'development' if env.strip() == 'dev' else 'production' }}
+    {%- if env.strip() == 'dev' %}
+    default: true
+    {%- endif %}
+    variables:
+      schema: {{ project_slug | replace('-', '_') }}_{{ env.strip() }}
+{%- endfor %}

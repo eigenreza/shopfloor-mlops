@@ -1,0 +1,36 @@
+{
+ "stages": [
+  {
+   "stage": "controller to gateway",
+   "delay_minutes": 1,
+   "limit_minutes": 5
+  },
+  {
+   "stage": "gateway to hub",
+   "delay_minutes": 8,
+   "limit_minutes": 20
+  },
+  {
+   "stage": "hub to raw",
+   "delay_minutes": 3,
+   "limit_minutes": 20
+  },
+  {
+   "stage": "raw to clean",
+   "delay_minutes": 14,
+   "limit_minutes": 70
+  },
+  {
+   "stage": "clean to features",
+   "delay_minutes": 4,
+   "limit_minutes": 70
+  },
+  {
+   "stage": "features to scores",
+   "delay_minutes": 2,
+   "limit_minutes": 70
+  }
+ ],
+ "last_run": "succeeded",
+ "note": "fixed values for the frozen evaluation snapshot"
+}

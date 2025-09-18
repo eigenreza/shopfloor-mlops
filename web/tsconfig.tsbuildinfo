@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/assets.d.ts","./src/charts.tsx","./src/data.ts","./src/inspect.ts","./src/lib.tsx","./src/main.tsx","./src/pages/assistant.tsx","./src/pages/docs.tsx","./src/pages/energy.tsx","./src/pages/health.tsx","./src/pages/inspection.tsx","./src/pages/overview.tsx","./src/pages/platform.tsx"],"version":"5.9.3"}

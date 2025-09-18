@@ -1,0 +1,351 @@
+{
+ "detector_onnx_bytes": 11339979,
+ "products": {
+  "pcb1": {
+   "image_auroc": 0.9511,
+   "pixel_aupro_0.3": 0.867118,
+   "thresholds": {
+    "fewer_misses": {
+     "label": "Fewer misses",
+     "alpha": 0.1,
+     "threshold": 2.039321,
+     "k": 164,
+     "n": 181,
+     "reason": null
+    },
+    "balanced": {
+     "label": "Balanced",
+     "alpha": 0.05,
+     "threshold": 2.071829,
+     "k": 173,
+     "n": 181,
+     "reason": null
+    },
+    "fewer_false_rejects": {
+     "label": "Fewer false rejects",
+     "alpha": 0.01,
+     "threshold": 2.822632,
+     "k": 181,
+     "n": 181,
+     "reason": null
+    }
+   },
+   "settings": {
+    "fewer_misses": {
+     "false_reject_rate": {
+      "estimate": 0.11,
+      "interval_95": [
+       0.05,
+       0.18
+      ],
+      "count": 11,
+      "of": 100
+     },
+     "miss_rate": {
+      "estimate": 0.1,
+      "interval_95": [
+       0.05,
+       0.16
+      ],
+      "count": 10,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 7,
+      "of": 200
+     }
+    },
+    "balanced": {
+     "false_reject_rate": {
+      "estimate": 0.1,
+      "interval_95": [
+       0.05,
+       0.16
+      ],
+      "count": 10,
+      "of": 100
+     },
+     "miss_rate": {
+      "estimate": 0.16,
+      "interval_95": [
+       0.09,
+       0.24
+      ],
+      "count": 16,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 82,
+      "of": 200
+     }
+    },
+    "fewer_false_rejects": {
+     "false_reject_rate": {
+      "estimate": 0.0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "count": 0,
+      "of": 100
+     },
+     "miss_rate": {
+      "estimate": 0.81,
+      "interval_95": [
+       0.73,
+       0.88
+      ],
+      "count": 81,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 75,
+      "of": 200
+     }
+    }
+   },
+   "cpu_seconds_per_image_pytorch": 0.107061,
+   "counts": {
+    "fit_good": 723,
+    "calibration_good": 181,
+    "test_good": 100,
+    "test_defective": 100
+   },
+   "bank": {
+    "vectors": 4000,
+    "dim": 128,
+    "bytes": 2048000,
+    "sha256": "de0542e36349b960b7b98632479ce678242e7e56c1ae44342fab83b331d082b3",
+    "build_seconds": 66.010764
+   },
+   "reference": {
+    "description": "no projection (384 numbers per patch), 10000-vector bank",
+    "image_auroc": 0.9296,
+    "pixel_aupro_0.3": 0.911739
+   }
+  },
+  "capsules": {
+   "image_auroc": 0.696167,
+   "pixel_aupro_0.3": 0.663163,
+   "thresholds": {
+    "fewer_misses": {
+     "label": "Fewer misses",
+     "alpha": 0.1,
+     "threshold": 2.53461,
+     "k": 99,
+     "n": 108,
+     "reason": null
+    },
+    "balanced": {
+     "label": "Balanced",
+     "alpha": 0.05,
+     "threshold": 2.586199,
+     "k": 104,
+     "n": 108,
+     "reason": null
+    },
+    "fewer_false_rejects": {
+     "label": "Fewer false rejects",
+     "alpha": 0.01,
+     "threshold": 2.694287,
+     "k": 108,
+     "n": 108,
+     "reason": null
+    }
+   },
+   "settings": {
+    "fewer_misses": {
+     "false_reject_rate": {
+      "estimate": 0.033333,
+      "interval_95": [
+       0.0,
+       0.083333
+      ],
+      "count": 2,
+      "of": 60
+     },
+     "miss_rate": {
+      "estimate": 0.58,
+      "interval_95": [
+       0.48,
+       0.68
+      ],
+      "count": 58,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 7,
+      "of": 160
+     }
+    },
+    "balanced": {
+     "false_reject_rate": {
+      "estimate": 0.033333,
+      "interval_95": [
+       0.0,
+       0.083333
+      ],
+      "count": 2,
+      "of": 60
+     },
+     "miss_rate": {
+      "estimate": 0.65,
+      "interval_95": [
+       0.55,
+       0.74
+      ],
+      "count": 65,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 17,
+      "of": 160
+     }
+    },
+    "fewer_false_rejects": {
+     "false_reject_rate": {
+      "estimate": 0.016667,
+      "interval_95": [
+       0.0,
+       0.05
+      ],
+      "count": 1,
+      "of": 60
+     },
+     "miss_rate": {
+      "estimate": 0.74,
+      "interval_95": [
+       0.65,
+       0.82
+      ],
+      "count": 74,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 10,
+      "of": 160
+     }
+    }
+   },
+   "cpu_seconds_per_image_pytorch": 0.093424,
+   "counts": {
+    "fit_good": 434,
+    "calibration_good": 108,
+    "test_good": 60,
+    "test_defective": 100
+   },
+   "bank": {
+    "vectors": 4000,
+    "dim": 128,
+    "bytes": 2048000,
+    "sha256": "af770e0a9324267a1bcffb27be71545d932017206cd2061317bee5e48abbdf57",
+    "build_seconds": 49.777953
+   },
+   "reference": {
+    "description": "no projection (384 numbers per patch), 10000-vector bank",
+    "image_auroc": 0.7605,
+    "pixel_aupro_0.3": 0.728913
+   }
+  },
+  "cashew": {
+   "image_auroc": 0.8952,
+   "pixel_aupro_0.3": 0.854518,
+   "thresholds": {
+    "fewer_misses": {
+     "label": "Fewer misses",
+     "alpha": 0.1,
+     "threshold": 2.268864,
+     "k": 82,
+     "n": 90,
+     "reason": null
+    },
+    "balanced": {
+     "label": "Balanced",
+     "alpha": 0.05,
+     "threshold": 2.400766,
+     "k": 87,
+     "n": 90,
+     "reason": null
+    },
+    "fewer_false_rejects": {
+     "label": "Fewer false rejects",
+     "alpha": 0.01,
+     "threshold": null,
+     "k": 91,
+     "n": 90,
+     "reason": "needs at least 99 good calibration images, has 90"
+    }
+   },
+   "settings": {
+    "fewer_misses": {
+     "false_reject_rate": {
+      "estimate": 0.16,
+      "interval_95": [
+       0.06,
+       0.26
+      ],
+      "count": 8,
+      "of": 50
+     },
+     "miss_rate": {
+      "estimate": 0.27,
+      "interval_95": [
+       0.18,
+       0.36
+      ],
+      "count": 27,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 14,
+      "of": 150
+     }
+    },
+    "balanced": {
+     "false_reject_rate": {
+      "estimate": 0.08,
+      "interval_95": [
+       0.02,
+       0.16
+      ],
+      "count": 4,
+      "of": 50
+     },
+     "miss_rate": {
+      "estimate": 0.37,
+      "interval_95": [
+       0.28,
+       0.46
+      ],
+      "count": 37,
+      "of": 100
+     },
+     "sent_to_review": {
+      "count": 14,
+      "of": 150
+     }
+    }
+   },
+   "cpu_seconds_per_image_pytorch": 0.104448,
+   "counts": {
+    "fit_good": 360,
+    "calibration_good": 90,
+    "test_good": 50,
+    "test_defective": 100
+   },
+   "bank": {
+    "vectors": 4000,
+    "dim": 128,
+    "bytes": 2048000,
+    "sha256": "683b2a0d4c3468bf510e228b6a72e7023ab71e841fad8f7a02a8237f8c21960b",
+    "build_seconds": 56.801002
+   },
+   "reference": {
+    "description": "no projection (384 numbers per patch), 10000-vector bank",
+    "image_auroc": 0.946,
+    "pixel_aupro_0.3": 0.905211
+   }
+  }
+ },
+ "detector_sha256": "38f1dc7df83d9186d7a16015778d9a2f3c5ff0403dcae2923a32fdf2a900f429"
+}

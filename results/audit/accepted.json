@@ -1,0 +1,19 @@
+{
+ "accepted": [
+  {
+   "file": "infra/envs/dev/main.tf",
+   "category": "state",
+   "reason": "Single operator; state stays on the operator's machine."
+  },
+  {
+   "file": "infra/envs/test/main.tf",
+   "category": "state",
+   "reason": "Single operator; state stays on the operator's machine."
+  },
+  {
+   "file": "infra/envs/prod/main.tf",
+   "category": "state",
+   "reason": "Single operator; state stays on the operator's machine."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "scorings": [
+  {
+   "set": "test2020",
+   "number": 1,
+   "reason": null,
+   "code_version": "src-59a085bda6ab"
+  },
+  {
+   "set": "test2022",
+   "number": 1,
+   "reason": null,
+   "code_version": "src-59a085bda6ab"
+  }
+ ]
+}

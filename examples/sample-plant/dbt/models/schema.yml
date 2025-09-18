@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: erp
+    tables:
+      - name: orders
+  - name: mes
+    tables:
+      - name: downtime_events
+
+models:
+  - name: orders_daily
+    description: Bottles per line and day.

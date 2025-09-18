@@ -1,0 +1,14 @@
+{
+ "repository": "this-platform",
+ "summary": "No issues found.",
+ "evidence_count": 0,
+ "findings": [],
+ "dropped_without_evidence": 0,
+ "checker_results_not_grouped": [],
+ "by_severity": {
+  "high": 0,
+  "medium": 0,
+  "low": 0
+ },
+ "latency_s": 0.3
+}

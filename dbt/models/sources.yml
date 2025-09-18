@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: silver
+    description: Checked one-minute data produced by the Lakeflow pipeline (or the local DuckDB run).
+    schema: "{{ target.schema }}"
+    config:
+      loaded_at_field: ingested_at
+      freshness:
+        warn_after: {count: 60, period: minute}
+        error_after: {count: 90, period: minute}
+    tables:
+      - name: silver_telemetry
+        description: One row per device and minute; de-duplicated; gaps marked.
+        columns:
+          - name: minute_utc
+            tests: [not_null]
+          - name: device
+            tests: [not_null]

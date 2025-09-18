@@ -1,0 +1,73 @@
+name: replay
+
+# The simulated plant runs in short scheduled bursts: each run sends everything that became
+# due since the last successful send (checkpoint in the volume), then lands it in the volume.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: databricks
+  cancel-in-progress: false
+
+jobs:
+  burst:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      SFM_VOLUME_PATH: /Volumes/workspace/sfm_prod/raw
+      SFM_GO_LIVE: ${{ vars.SFM_GO_LIVE }}
+    steps:
+      - id: t0
+        run: echo "start=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[plant,cloud]" onnxruntime pillow cryptography && az extension add --name azure-iot --only-show-errors
+      - name: Replay file (cached; rebuilt from the public dataset when missing)
+        uses: actions/cache@v4
+        with:
+          path: data/work/replay
+          key: replay-metropt3-v1
+      - run: python -m sfm.ops.cloud ensure-replay
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Short-lived device certificate, registered through Entra ID
+        run: python -m sfm.ops.cloud device-cert --hub ${{ vars.SFM_IOTHUB_HOSTNAME }} --out .device
+      - name: Controller and gateway send what is due since the checkpoint
+        env:
+          SFM_TRANSPORT: iothub
+          SFM_IOTHUB_HOST: ${{ vars.SFM_IOTHUB_HOSTNAME }}
+          SFM_DEVICE_CERT: .device/cert.pem
+          SFM_DEVICE_KEY: .device/key.pem
+        run: python -m sfm.ops.cloud gateway
+      - name: Consumer reads the hub, checks and lands in the volume
+        env:
+          SFM_EVENTHUB_CONNECTION: ${{ secrets.SFM_EVENTHUB_CONNECTION }}
+        run: python -m sfm.cloud.consumer --source eventhub --sink volume --report data/work/run/consumer.json
+      - name: Score a small batch of inspection images (replay)
+        run: python -m sfm.ops.cloud inspection
+      - name: Remove the device certificate
+        if: always()
+        run: rm -rf .device
+      - name: Record the run in the run log (read by the daily publish)
+        if: always()
+        continue-on-error: true
+        run: >-
+          python -m sfm.ops.cloud record-run --status ${{ job.status }} --start ${{ steps.t0.outputs.start }}
+          ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
+      - name: Record failures as alerts
+        if: failure()
+        run: python -m sfm.ops.cloud alert --source replay --run "${{ github.run_id }}" --step burst

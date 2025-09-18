@@ -1,0 +1,16 @@
+# {{ plant_name }}
+
+Data platform for {{ plant_name }}: machine data from the plant into a lakehouse, with tests, environments ({{ environments }}), CI/CD with an approval before prod, a cost guard, monitoring and runbooks.
+
+Created from the shopfloor-mlops blueprint.
+
+## Machines
+
+{% for m in machines.split(',') %}- `{{ m.strip() }}`
+{% endfor %}
+## First steps
+
+1. Fill in [docs/discovery-template.md](docs/discovery-template.md) in the first workshop.
+2. Bootstrap the automation identity (see `infra/README.md`), then plan and apply each environment with the cost guard.
+3. Adjust the data contract in `contracts/telemetry.v1.schema.json` to the machine's signals.
+4. `pip install -e .[dev] && pytest` runs the project's own tests.

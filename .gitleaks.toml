@@ -1,0 +1,11 @@
+# Secret scanning. The sample plant under examples/ contains planted, non-working secrets
+# on purpose (the audit agent is evaluated on finding them), so it is excluded here.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "deliberately flawed sample repository and test fixtures"
+paths = [
+  '''examples/sample-plant/''',
+  '''tests/fixtures/''',
+]

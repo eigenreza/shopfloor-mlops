@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: gold_features
+    description: >
+      Feature table shared by training and scoring. Window features (15, 60 and 240 minutes)
+      per signal: mean, standard deviation, minimum, maximum and slope; compressor duty and
+      load-start rhythm; switching activity; data coverage. Primary key: device, minute_utc.
+    config:
+      contract:
+        enforced: false
+    columns:
+      - name: device
+        tests: [not_null]
+      - name: minute_utc
+        tests: [not_null]
+      - name: coverage_15
+        tests:
+          - not_null
+          - value_between:
+              arguments:
+                min_value: 1
+                max_value: 15
+      - name: loaded_share_60
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [device, minute_utc]
+
+  - name: gold_hourly_health
+    description: Hourly coverage, delay and compressor duty.
+    columns:
+      - name: hour_utc
+        tests: [not_null]
+      - name: coverage
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: max_delay_minutes
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 100000
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [device, hour_utc]
+
+  - name: gold_daily_quality
+    description: Daily received minutes, gaps and thin minutes.
+    columns:
+      - name: day
+        tests: [not_null]
+      - name: minutes_received
+        tests:
+          - value_between:
+              arguments:
+                min_value: 1
+                max_value: 1440
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [device, day]

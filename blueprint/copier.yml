@@ -1,0 +1,44 @@
+# Template for a new plant project: Terraform modules with the cost guard, an Asset Bundle with
+# three targets, CI/CD workflows, a data contract, and docs with runbook and discovery templates.
+_subdirectory: template
+_min_copier_version: "9.0"
+
+plant_name:
+  type: str
+  help: Name of the plant (letters, digits and spaces)
+  default: Example plant
+
+project_slug:
+  type: str
+  help: Short name used for resources (lowercase, digits and hyphens)
+  default: "{{ plant_name | lower | replace(' ', '-') }}"
+  validator: "{% if not (project_slug | regex_search('^[a-z][a-z0-9-]{2,30}$')) %}lowercase letters, digits and hyphens, 3 to 31 characters{% endif %}"
+
+machines:
+  type: str
+  help: Machines to connect, comma separated (each becomes a device identity)
+  default: compressor-1
+
+analog_signals:
+  type: str
+  help: Analog signals of the first machine, comma separated, as name:unit
+  default: pressure:bar,oil_temperature:degC,motor_current:A
+
+azure_subscription_id:
+  type: str
+  help: Azure subscription id (used only in Terraform variables)
+  default: 00000000-0000-0000-0000-000000000000
+
+azure_location:
+  type: str
+  default: westeurope
+
+environments:
+  type: str
+  help: Environments, comma separated
+  default: dev,test,prod
+
+github_repository:
+  type: str
+  help: owner/name of the new repository
+  default: "owner/{{ project_slug }}"

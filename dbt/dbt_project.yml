@@ -1,0 +1,19 @@
+name: shopfloor
+version: "1.0.0"
+config-version: 2
+profile: shopfloor
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  shopfloor:
+    gold:
+      +materialized: table
+      +tags: ["gold"]
+      +persist_docs:
+        relation: true
+        columns: true

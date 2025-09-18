@@ -1,0 +1,51 @@
+# Failure reports as published by the dataset authors. Typed once from the sources below.
+# Times are the datasets' own (naive local) timestamps.
+#
+# MetroPT-3 source: UCI Machine Learning Repository, dataset 791, "Failure Information" table,
+#   https://archive.ics.uci.edu/dataset/791/metropt+3+dataset
+#   The published table gives maintenance for failure 2 as "30Apr at 12:00", which precedes the
+#   failure. It is read here as 30 May 12:00, six hours after the failure ended, the same pattern
+#   as failures 3 and 4.
+# MetroPT2 source: Zenodo record 7766691, "Failure Information" table,
+#   https://zenodo.org/records/7766691
+#   No maintenance times are published for MetroPT2.
+
+metropt3:
+  - id: m3-f1
+    start: "2020-04-18 00:00:00"
+    end: "2020-04-18 23:59:00"
+    type: air_leak
+    maintenance: null
+    split: development
+  - id: m3-f2
+    start: "2020-05-29 23:30:00"
+    end: "2020-05-30 06:00:00"
+    type: air_leak
+    maintenance: "2020-05-30 12:00:00"
+    split: test
+  - id: m3-f3
+    start: "2020-06-05 10:00:00"
+    end: "2020-06-07 14:30:00"
+    type: air_leak
+    maintenance: "2020-06-08 16:00:00"
+    split: test
+  - id: m3-f4
+    start: "2020-07-15 14:30:00"
+    end: "2020-07-15 19:00:00"
+    type: air_leak
+    maintenance: "2020-07-16 00:00:00"
+    split: test
+
+metropt2:
+  - id: m2-f1
+    start: "2022-06-04 10:19:24"
+    end: "2022-06-04 14:22:39"
+    type: air_leak
+    maintenance: null
+    split: test
+  - id: m2-f2
+    start: "2022-07-11 10:10:18"
+    end: "2022-07-14 10:22:08"
+    type: oil_leak
+    maintenance: null
+    split: test

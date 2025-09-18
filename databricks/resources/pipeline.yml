@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    telemetry:
+      name: sfm-telemetry-${var.schema}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false          # triggered by the hourly run
+      photon: true
+      channel: CURRENT
+      libraries:
+        - file:
+            path: ../pipelines/telemetry.sql
+      configuration:
+        raw_volume: /Volumes/${var.catalog}/${var.schema}/raw
+      tags:
+        project: shopfloor-mlops

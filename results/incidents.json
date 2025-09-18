@@ -1,0 +1,30 @@
+[
+ {
+  "title": "Gateway offline for 45 minutes",
+  "at": "2026-11-22T05:37:04Z",
+  "what": "The gateway's link was cut for three 15-minute cycles (injected). The controller kept producing data.",
+  "system": "The gateway kept 45 one-minute messages in its outbox and sent all 60 waiting minutes, oldest first, when the link came back. Silver has every minute from 05:22 to 06:21; none was lost or doubled. Freshness rose to 46 minutes and the catch-up batch arrived 60 minutes after its oldest minute.",
+  "budget": "Data delay: the worst hour was 60 minutes, under the 90-minute limit, so no hour went bad and no budget was used."
+ },
+ {
+  "title": "Malformed batch",
+  "at": "2026-11-22T06:37:04Z",
+  "what": "One message with an oil temperature of 500 °C was sent next to the normal traffic (injected).",
+  "system": "Great Expectations failed it at the landing (oil temperature outside -20 to 120 °C). The message went to quarantine with a report; the 15 good minutes in the same cycle landed normally. Silver and the scores never saw it.",
+  "budget": "Quality checks: 1 bad batch. Over a full 30-day window (about 2,900 batches) that is 3.5% of the budget."
+ },
+ {
+  "title": "Serving endpoint outage",
+  "at": "2026-11-22T08:15:31Z",
+  "what": "The model server behind the API was stopped and later started again (drill).",
+  "system": "While it was down, the API scored with its own ONNX copy of the champion and said so in every answer. The score was the same as the server's (3.6036). No request failed; answers took 2 seconds instead of 0.1 while the API waited for the refused connection.",
+  "budget": "No objective covers scoring requests; none failed."
+ },
+ {
+  "title": "Scheduled run missed",
+  "at": "2026-11-22T07:07:04Z",
+  "what": "One 15-minute run did not start (injected).",
+  "system": "The next run picked up both periods from the gateway's checkpoint; its oldest minute arrived 30 minutes late. No data was lost.",
+  "budget": "Scheduled runs: 1 of about 2,900 runs in 30 days, 1.7% of the budget."
+ }
+]

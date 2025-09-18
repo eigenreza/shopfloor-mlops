@@ -1,0 +1,89 @@
+# Private planning
+_admin/
+
+# Environment and secrets
+.env
+*.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+credentials.*
+*.token
+.netrc
+.databrickscfg
+.terraformrc
+terraform.rc
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Node and web builds
+node_modules/
+dist/
+.vite/
+web/.lighthouseci/
+
+# Data
+data/raw/
+data/work/
+data/cache/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# ML tracking
+mlruns/
+mlartifacts/
+
+# Terraform
+.terraform/
+.terraform.lock.hcl.bak
+*.tfstate*
+*.tfvars
+*.tfvars.json
+crash.log
+tfplan
+*.tfplan
+infra/envs/*/plan.json
+infra/envs/*/drift.tfplan
+
+# Databricks
+.databricks/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+**/target/
+**/logs/
+.user.yml
+
+# Local caches and OS files
+.cache/
+.DS_Store
+Thumbs.db
+*.log
+*.sqlite-journal
+
+# Generated site data (published by the pipeline, never committed)
+web/public/data/
+
+# Built model files (from the registry or local training)
+/models/
+web/public/models/
+build/

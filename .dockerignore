@@ -1,0 +1,10 @@
+.venv
+node_modules
+web/node_modules
+web/dist
+data
+mlruns
+_admin
+.git
+**/__pycache__
+**/.pytest_cache

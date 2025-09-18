@@ -1,0 +1,123 @@
+{
+ "image_auroc": 0.9511,
+ "pixel_aupro_0.3": 0.867118,
+ "thresholds": {
+  "fewer_misses": {
+   "label": "Fewer misses",
+   "alpha": 0.1,
+   "threshold": 2.039321,
+   "k": 164,
+   "n": 181,
+   "reason": null
+  },
+  "balanced": {
+   "label": "Balanced",
+   "alpha": 0.05,
+   "threshold": 2.071829,
+   "k": 173,
+   "n": 181,
+   "reason": null
+  },
+  "fewer_false_rejects": {
+   "label": "Fewer false rejects",
+   "alpha": 0.01,
+   "threshold": 2.822632,
+   "k": 181,
+   "n": 181,
+   "reason": null
+  }
+ },
+ "settings": {
+  "fewer_misses": {
+   "false_reject_rate": {
+    "estimate": 0.11,
+    "interval_95": [
+     0.05,
+     0.18
+    ],
+    "count": 11,
+    "of": 100
+   },
+   "miss_rate": {
+    "estimate": 0.1,
+    "interval_95": [
+     0.05,
+     0.16
+    ],
+    "count": 10,
+    "of": 100
+   },
+   "sent_to_review": {
+    "count": 0,
+    "of": 200
+   }
+  },
+  "balanced": {
+   "false_reject_rate": {
+    "estimate": 0.1,
+    "interval_95": [
+     0.05,
+     0.16
+    ],
+    "count": 10,
+    "of": 100
+   },
+   "miss_rate": {
+    "estimate": 0.16,
+    "interval_95": [
+     0.09,
+     0.24
+    ],
+    "count": 16,
+    "of": 100
+   },
+   "sent_to_review": {
+    "count": 7,
+    "of": 200
+   }
+  },
+  "fewer_false_rejects": {
+   "false_reject_rate": {
+    "estimate": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "count": 0,
+    "of": 100
+   },
+   "miss_rate": {
+    "estimate": 0.81,
+    "interval_95": [
+     0.73,
+     0.88
+    ],
+    "count": 81,
+    "of": 100
+   },
+   "sent_to_review": {
+    "count": 75,
+    "of": 200
+   }
+  }
+ },
+ "cpu_seconds_per_image_pytorch": 0.107061,
+ "counts": {
+  "fit_good": 723,
+  "calibration_good": 181,
+  "test_good": 100,
+  "test_defective": 100
+ },
+ "bank": {
+  "vectors": 4000,
+  "dim": 128,
+  "bytes": 2048000,
+  "sha256": "de0542e36349b960b7b98632479ce678242e7e56c1ae44342fab83b331d082b3",
+  "build_seconds": 66.010764
+ },
+ "reference": {
+  "description": "no projection (384 numbers per patch), 10000-vector bank",
+  "image_auroc": 0.9296,
+  "pixel_aupro_0.3": 0.911739
+ }
+}

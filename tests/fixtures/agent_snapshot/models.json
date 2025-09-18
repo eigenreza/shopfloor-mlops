@@ -1,0 +1,20 @@
+{
+ "maintenance": {
+  "champion": {
+   "name": "Rules",
+   "version": 1,
+   "threshold": 1.136
+  },
+  "challenger": {
+   "name": "Anomaly model",
+   "version": 1,
+   "threshold": 0.682
+  },
+  "last_promotion_decision": "Rules kept as champion: no failures reported yet in the live period at the last weekly check.",
+  "april_false_alarms_per_week": {
+   "rules": 0.36,
+   "anomaly": 0.72,
+   "early": 0.72
+  }
+ }
+}

@@ -1,0 +1,86 @@
+# Databricks Asset Bundle: pipelines, jobs, the serving endpoint and model registration.
+# Unity Catalog schemas, volumes, grants and secret scopes are owned by Terraform (infra/).
+bundle:
+  name: shopfloor-mlops
+
+include:
+  - databricks/resources/*.yml
+
+sync:
+  exclude:
+    - web/**
+    - docs/**
+    - examples/**
+    - blueprint/**
+    - infra/**
+    - tests/**
+    - results/**
+    - deploy/**
+    - scripts/**
+    - .github/**
+    - src/**
+
+artifacts:
+  sfm_wheel:
+    type: whl
+    path: .
+    build: python -m pip wheel --no-deps --no-build-isolation -w dist .
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: workspace
+  schema:
+    description: Environment schema (owned by Terraform)
+  warehouse_id:
+    description: SQL warehouse for dbt tasks
+  hourly_schedule:
+    description: Quartz cron for the hourly run
+    default: "0 17 * * * ?"
+  pause_schedules:
+    default: UNPAUSED
+  champion_version:
+    description: Model version served by the endpoint (set by the promotion step)
+    default: "1"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      schema: sfm_dev
+      pause_schedules: PAUSED
+
+  test:
+    mode: production
+    workspace:
+      # only the deploying identity can write here (not all workspace users)
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    # production mode needs an explicit identity for scheduled runs: the deploying user
+    run_as:
+      user_name: ${workspace.current_user.userName}
+    variables:
+      schema: sfm_test
+      pause_schedules: PAUSED
+
+  prod:
+    mode: production
+    workspace:
+      # only the deploying identity can write here (not all workspace users)
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    # production mode needs an explicit identity for scheduled runs: the deploying user
+    run_as:
+      user_name: ${workspace.current_user.userName}
+    variables:
+      schema: sfm_prod
+    # the one CPU serving endpoint the free workspace allows runs in prod only
+    resources:
+      model_serving_endpoints:
+        maintenance:
+          name: sfm-maintenance-prod
+          config:
+            served_entities:
+              - entity_name: ${var.catalog}.sfm_prod.maintenance_model
+                entity_version: ${var.champion_version}
+                workload_size: Small
+                scale_to_zero_enabled: true

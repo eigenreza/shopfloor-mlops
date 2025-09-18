@@ -1,0 +1,22 @@
+[
+ {
+  "failure_id": "m3-f2",
+  "type": "air leak",
+  "start": "2026-12-29T23:30:00Z",
+  "end": "2026-12-30T06:00:00Z",
+  "maintenance": "2026-12-30T12:00:00Z",
+  "warned": true,
+  "first_alarm": "A-006",
+  "lead_time_hours": 0.1
+ },
+ {
+  "failure_id": "m3-f3",
+  "type": "air leak",
+  "start": "2027-01-05T10:00:00Z",
+  "end": "2027-01-07T14:30:00Z",
+  "maintenance": "2027-01-08T16:00:00Z",
+  "warned": true,
+  "first_alarm": "A-007",
+  "lead_time_hours": 47.7
+ }
+]

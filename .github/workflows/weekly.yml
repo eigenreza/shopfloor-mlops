@@ -1,0 +1,48 @@
+name: weekly
+
+# Weekly: audit of this repository, a warning before the Databricks credential expires,
+# keepalive for scheduled workflows, and removal of run and deployment history older than
+# 60 days. (Infrastructure drift is checked on the operator's machine, where the state is.)
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  deployments: write
+  contents: read
+
+jobs:
+  credentials:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Warn 14 days before the Databricks credential expires
+        run: python3 scripts/token_expiry.py
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]" -r requirements/agents.txt
+      - run: python -m sfm.audit.gate --repo . --skip-examples --fail-on-new-high
+
+  housekeeping:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep scheduled workflows enabled
+        run: python3 scripts/housekeeping.py keepalive replay.yml publish.yml weekly.yml
+      - name: Delete workflow runs and deployments older than 60 days
+        run: python3 scripts/housekeeping.py prune --days 60

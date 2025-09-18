@@ -1,0 +1,121 @@
+{
+ "tp2": {
+  "name": "Pressure on the compressor",
+  "unit": "bar",
+  "24h": {
+   "mean": 1.16,
+   "min": -0.03,
+   "max": 10.61,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 3.6,
+   "min": -0.03,
+   "max": 10.61,
+   "minutes": 8064
+  },
+  "latest": -0.02
+ },
+ "tp3": {
+  "name": "Pressure at the pneumatic panel",
+  "unit": "bar",
+  "24h": {
+   "mean": 9.06,
+   "min": 4.22,
+   "max": 10.25,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 8.65,
+   "min": 1.01,
+   "max": 10.26,
+   "minutes": 8064
+  },
+  "latest": 10.1
+ },
+ "h1": {
+  "name": "Pressure drop when the cyclonic separator filter discharges",
+  "unit": "bar",
+  "24h": {
+   "mean": 7.87,
+   "min": -0.03,
+   "max": 10.24,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 4.97,
+   "min": -0.04,
+   "max": 10.27,
+   "minutes": 8064
+  },
+  "latest": 10.09
+ },
+ "dvp": {
+  "name": "Pressure drop when the air-dryer towers discharge (zero when loaded)",
+  "unit": "bar",
+  "24h": {
+   "mean": -0.02,
+   "min": -0.03,
+   "max": 5.72,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 0.74,
+   "min": -0.03,
+   "max": 6.06,
+   "minutes": 8064
+  },
+  "latest": -0.02
+ },
+ "res": {
+  "name": "Downstream reservoir pressure",
+  "unit": "bar",
+  "24h": {
+   "mean": 9.06,
+   "min": 4.21,
+   "max": 10.25,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 8.65,
+   "min": 1.0,
+   "max": 10.26,
+   "minutes": 8064
+  },
+  "latest": 10.09
+ },
+ "oil": {
+  "name": "Compressor oil temperature",
+  "unit": "degC",
+  "24h": {
+   "mean": 64.36,
+   "min": 34.55,
+   "max": 74.0,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 68.34,
+   "min": 34.55,
+   "max": 78.35,
+   "minutes": 8064
+  },
+  "latest": 71.7
+ },
+ "cur": {
+  "name": "Current of one motor phase",
+  "unit": "A",
+  "24h": {
+   "mean": 2.12,
+   "min": 0.04,
+   "max": 6.33,
+   "minutes": 1142
+  },
+  "7d": {
+   "mean": 3.27,
+   "min": 0.03,
+   "max": 8.6,
+   "minutes": 8064
+  },
+  "latest": 3.78
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "description": "Problems planted in examples/sample-plant. Each is matched by file and category; the audit agent never reads this file.",
+ "issues": [
+  {"id": "T1", "file": "terraform/main.tf", "category": "state", "text": "local backend: no remote state, no locking"},
+  {"id": "T2", "file": "terraform/main.tf", "category": "secret-in-variable", "text": "sql_admin_password has a default value"},
+  {"id": "T3", "file": "terraform/main.tf", "category": "secret-in-variable", "text": "client_secret has a default value"},
+  {"id": "T4", "file": "terraform/main.tf", "category": "public-network", "text": "storage account public network access"},
+  {"id": "T5", "file": "terraform/main.tf", "category": "public-blobs", "text": "storage allows public nested items"},
+  {"id": "T6", "file": "terraform/main.tf", "category": "tls", "text": "storage minimum TLS 1.0"},
+  {"id": "T7", "file": "terraform/main.tf", "category": "https", "text": "storage allows plain HTTP"},
+  {"id": "T8", "file": "terraform/main.tf", "category": "public-network-sql", "text": "SQL server public network access"},
+  {"id": "T9", "file": "terraform/main.tf", "category": "firewall-open", "text": "SQL firewall allows every address"},
+  {"id": "T10", "file": "terraform/main.tf", "category": "purge-protection", "text": "key vault purge protection disabled"},
+  {"id": "C1", "file": ".github/workflows/deploy.yml", "category": "untrusted-checkout", "text": "pull_request_target checks out the pull request head"},
+  {"id": "C2", "file": ".github/workflows/deploy.yml", "category": "permissions", "text": "write-all token permissions"},
+  {"id": "C3", "file": ".github/workflows/deploy.yml", "category": "unpinned-action", "text": "action pinned to a moving branch"},
+  {"id": "C4", "file": ".github/workflows/deploy.yml", "category": "secret-in-log", "text": "secret echoed to the log"},
+  {"id": "C5", "file": ".github/workflows/deploy.yml", "category": "no-tests", "text": "deploys without running tests"},
+  {"id": "C6", "file": ".github/workflows/deploy.yml", "category": "no-approval", "text": "deploys to production without an approval step"},
+  {"id": "D1", "file": "dbt/models/schema.yml", "category": "untested-model", "text": "orders_daily has no tests"},
+  {"id": "D2", "file": "dbt/models/downtime.sql", "category": "undocumented-model", "text": "downtime has no tests and no documentation"},
+  {"id": "D3", "file": "dbt/models/schema.yml", "category": "no-freshness", "text": "sources have no freshness checks"},
+  {"id": "A1", "file": "governance/grants.sql", "category": "broad-grant", "text": "ALL PRIVILEGES on the catalog to every user"},
+  {"id": "A2", "file": "governance/grants.sql", "category": "write-for-readers", "text": "analysts can modify gold tables"},
+  {"id": "A3", "file": "governance/grants.sql", "category": "personal-data", "text": "HR table readable by every user"},
+  {"id": "O1", "file": "(repository)", "category": "no-runbook", "text": "no runbook"},
+  {"id": "O2", "file": "deploy.sh", "category": "no-rollback", "text": "no rollback path"},
+  {"id": "O3", "file": "(repository)", "category": "no-alerting", "text": "no alerting on failures"},
+  {"id": "S1", "file": "app/config.py", "category": "hardcoded-secret", "text": "token in source code"}
+ ]
+}

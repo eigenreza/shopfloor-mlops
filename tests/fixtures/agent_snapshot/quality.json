@@ -1,0 +1,1232 @@
+{
+ "2026-12-01": {
+  "minutes_received": 160,
+  "missing_minutes": 1300,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-02": {
+  "minutes_received": 1395,
+  "missing_minutes": 45,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-03": {
+  "minutes_received": 1440,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-04": {
+  "minutes_received": 1229,
+  "missing_minutes": 211,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-05": {
+  "minutes_received": 1222,
+  "missing_minutes": 218,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-06": {
+  "minutes_received": 1314,
+  "missing_minutes": 126,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-07": {
+  "minutes_received": 1327,
+  "missing_minutes": 113,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-08": {
+  "minutes_received": 1343,
+  "missing_minutes": 97,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-09": {
+  "minutes_received": 1267,
+  "missing_minutes": 160,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-10": {
+  "minutes_received": 57,
+  "missing_minutes": 1350,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-11": {
+  "minutes_received": 1201,
+  "missing_minutes": 285,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-12": {
+  "minutes_received": 1408,
+  "missing_minutes": 32,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-13": {
+  "minutes_received": 1440,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-14": {
+  "minutes_received": 1051,
+  "missing_minutes": 375,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-15": {
+  "minutes_received": 1383,
+  "missing_minutes": 71,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-16": {
+  "minutes_received": 1424,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-17": {
+  "minutes_received": 473,
+  "missing_minutes": 958,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-18": {
+  "minutes_received": 1395,
+  "missing_minutes": 70,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-19": {
+  "minutes_received": 1226,
+  "missing_minutes": 214,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-20": {
+  "minutes_received": 1234,
+  "missing_minutes": 186,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-21": {
+  "minutes_received": 1078,
+  "missing_minutes": 382,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-22": {
+  "minutes_received": 1195,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-23": {
+  "minutes_received": 1398,
+  "missing_minutes": 280,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-24": {
+  "minutes_received": 36,
+  "missing_minutes": 11,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-25": {
+  "minutes_received": 1142,
+  "missing_minutes": 1698,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-26": {
+  "minutes_received": 1084,
+  "missing_minutes": 356,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-27": {
+  "minutes_received": 1431,
+  "missing_minutes": 9,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-28": {
+  "minutes_received": 1431,
+  "missing_minutes": 9,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-29": {
+  "minutes_received": 1237,
+  "missing_minutes": 203,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2026-12-30": {
+  "minutes_received": 1424,
+  "missing_minutes": 16,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2026-12-31": {
+  "minutes_received": 1206,
+  "missing_minutes": 224,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2027-01-01": {
+  "minutes_received": 1408,
+  "missing_minutes": 42,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2027-01-02": {
+  "minutes_received": 854,
+  "missing_minutes": 586,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2027-01-03": {
+  "minutes_received": 1319,
+  "missing_minutes": 121,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2027-01-04": {
+  "minutes_received": 1440,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2027-01-05": {
+  "minutes_received": 1440,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "passed",
+    "failures": 0
+   }
+  ]
+ },
+ "2027-01-06": {
+  "minutes_received": 1214,
+  "missing_minutes": 226,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2027-01-07": {
+  "minutes_received": 809,
+  "missing_minutes": 51,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2027-01-08": {
+  "minutes_received": 700,
+  "missing_minutes": 1320,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2027-01-09": {
+  "minutes_received": 1204,
+  "missing_minutes": 0,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ },
+ "2027-01-10": {
+  "minutes_received": 479,
+  "missing_minutes": 298,
+  "checks": [
+   {
+    "check": "contract",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "plausible ranges",
+    "layer": "landing",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "minute present",
+    "layer": "silver",
+    "result": "passed",
+    "failures": 0
+   },
+   {
+    "check": "coverage of the day",
+    "layer": "gold",
+    "result": "below 90%",
+    "failures": 1
+   }
+  ]
+ }
+}

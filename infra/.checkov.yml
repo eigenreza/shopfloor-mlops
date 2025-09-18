@@ -1,0 +1,16 @@
+# checkov on the platform's own Terraform. Each skipped check has its reason.
+skip-check:
+  # The API runs on the App Service F1 plan, chosen by the cost guard: one free instance,
+  # no zone redundancy, no Always On. Plans that allow these cost money.
+  - CKV_AZURE_211   # plan suitable for production use
+  - CKV_AZURE_212   # minimum number of instances for failover
+  - CKV_AZURE_225   # zone redundant plan
+  - CKV_AZURE_214   # always on
+  # The API is public and read-only for the static site: no sign-in, no client
+  # certificates, reachable from the internet. It is protected by CORS limited to the site's
+  # origin, per-visitor rate limits and a global daily cap.
+  - CKV_AZURE_13    # App Service authentication
+  - CKV_AZURE_17    # incoming client certificates
+  - CKV_AZURE_222   # public network access
+  # No file shares are mounted; models ship with the code package.
+  - CKV_AZURE_88    # Azure Files

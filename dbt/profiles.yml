@@ -1,0 +1,17 @@
+# Connection settings come from the environment; no credentials are stored here.
+shopfloor:
+  target: "{{ env_var('SFM_DBT_TARGET', 'local') }}"
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('SFM_LOCAL_LAKEHOUSE', '../data/work/lakehouse/lakehouse.duckdb') }}"
+      schema: main
+      threads: 4
+    databricks:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST') | replace('https://', '') }}"
+      http_path: "{{ env_var('SFM_WAREHOUSE_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      catalog: "{{ env_var('SFM_CATALOG', 'workspace') }}"
+      schema: "{{ env_var('SFM_SCHEMA', 'sfm_dev') }}"
+      threads: 4

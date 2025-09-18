@@ -1,0 +1,12 @@
+{
+ "machine": "apu-01",
+ "machine_name": "Compressed-air unit 1",
+ "as_of": "2027-01-10T09:00:00Z",
+ "dataset_as_of": "2020-06-10 09:00",
+ "state": "normal",
+ "current_score": 0.0,
+ "threshold": 1.136,
+ "warnings_24h": 0,
+ "warnings_7d": 4,
+ "model": "Rules (champion)"
+}

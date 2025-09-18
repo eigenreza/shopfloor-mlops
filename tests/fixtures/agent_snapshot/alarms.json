@@ -1,0 +1,278 @@
+[
+ {
+  "alarm_id": "A-001",
+  "machine": "apu-01",
+  "start": "2026-12-10T23:09:00Z",
+  "end": "2026-12-10T23:13:00Z",
+  "dataset_start": "2020-05-10 23:09",
+  "duration_minutes": 5,
+  "peak_score": 1.444,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.388
+   }
+  ],
+  "related_failure": null,
+  "similar_alarms": [
+   "A-002",
+   "A-003",
+   "A-005"
+  ]
+ },
+ {
+  "alarm_id": "A-002",
+  "machine": "apu-01",
+  "start": "2026-12-13T13:57:00Z",
+  "end": "2026-12-14T01:17:00Z",
+  "dataset_start": "2020-05-13 13:57",
+  "duration_minutes": 681,
+  "peak_score": 2.264,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 2.037
+   },
+   {
+    "signal": "res_mean",
+    "words": "reservoir pressure",
+    "contribution": 0.252
+   },
+   {
+    "signal": "tp3_mean",
+    "words": "pneumatic panel pressure",
+    "contribution": 0.251
+   }
+  ],
+  "related_failure": null,
+  "similar_alarms": [
+   "A-001",
+   "A-003",
+   "A-005"
+  ]
+ },
+ {
+  "alarm_id": "A-003",
+  "machine": "apu-01",
+  "start": "2026-12-18T05:04:00Z",
+  "end": "2026-12-18T05:20:00Z",
+  "dataset_start": "2020-05-18 05:04",
+  "duration_minutes": 17,
+  "peak_score": 1.304,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.249
+   }
+  ],
+  "related_failure": null,
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-005"
+  ]
+ },
+ {
+  "alarm_id": "A-004",
+  "machine": "apu-01",
+  "start": "2026-12-19T02:24:00Z",
+  "end": "2026-12-19T02:40:00Z",
+  "dataset_start": "2020-05-19 02:24",
+  "duration_minutes": 17,
+  "peak_score": 1.667,
+  "top_signals": [
+   {
+    "signal": "res_mean",
+    "words": "reservoir pressure",
+    "contribution": 1.515
+   },
+   {
+    "signal": "tp3_mean",
+    "words": "pneumatic panel pressure",
+    "contribution": 1.509
+   },
+   {
+    "signal": "cur_mean",
+    "words": "motor current",
+    "contribution": 0.002
+   }
+  ],
+  "related_failure": null,
+  "similar_alarms": []
+ },
+ {
+  "alarm_id": "A-005",
+  "machine": "apu-01",
+  "start": "2026-12-19T22:32:00Z",
+  "end": "2026-12-20T19:48:00Z",
+  "dataset_start": "2020-05-19 22:32",
+  "duration_minutes": 1277,
+  "peak_score": 1.952,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.611
+   },
+   {
+    "signal": "res_mean",
+    "words": "reservoir pressure",
+    "contribution": 0.093
+   },
+   {
+    "signal": "tp3_mean",
+    "words": "pneumatic panel pressure",
+    "contribution": 0.092
+   }
+  ],
+  "related_failure": null,
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-003"
+  ]
+ },
+ {
+  "alarm_id": "A-006",
+  "machine": "apu-01",
+  "start": "2026-12-29T23:25:00Z",
+  "end": "2026-12-30T05:53:00Z",
+  "dataset_start": "2020-05-29 23:25",
+  "duration_minutes": 389,
+  "peak_score": 1.684,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.565
+   }
+  ],
+  "related_failure": "m3-f2",
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-003"
+  ]
+ },
+ {
+  "alarm_id": "A-007",
+  "machine": "apu-01",
+  "start": "2027-01-03T10:17:00Z",
+  "end": "2027-01-03T11:08:00Z",
+  "dataset_start": "2020-06-03 10:17",
+  "duration_minutes": 52,
+  "peak_score": 1.618,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.246
+   }
+  ],
+  "related_failure": "m3-f3",
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-003"
+  ]
+ },
+ {
+  "alarm_id": "A-008",
+  "machine": "apu-01",
+  "start": "2027-01-05T09:59:00Z",
+  "end": "2027-01-06T15:55:00Z",
+  "dataset_start": "2020-06-05 09:59",
+  "duration_minutes": 1797,
+  "peak_score": 1.887,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.751
+   },
+   {
+    "signal": "res_mean",
+    "words": "reservoir pressure",
+    "contribution": 0.013
+   },
+   {
+    "signal": "tp3_mean",
+    "words": "pneumatic panel pressure",
+    "contribution": 0.013
+   }
+  ],
+  "related_failure": "m3-f3",
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-003"
+  ]
+ },
+ {
+  "alarm_id": "A-009",
+  "machine": "apu-01",
+  "start": "2027-01-06T19:51:00Z",
+  "end": "2027-01-07T14:19:00Z",
+  "dataset_start": "2020-06-06 19:51",
+  "duration_minutes": 1109,
+  "peak_score": 1.74,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.484
+   },
+   {
+    "signal": "res_mean",
+    "words": "reservoir pressure",
+    "contribution": 0.092
+   },
+   {
+    "signal": "tp3_mean",
+    "words": "pneumatic panel pressure",
+    "contribution": 0.091
+   }
+  ],
+  "related_failure": "m3-f3",
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-003"
+  ]
+ },
+ {
+  "alarm_id": "A-010",
+  "machine": "apu-01",
+  "start": "2027-01-08T11:57:00Z",
+  "end": "2027-01-08T13:48:00Z",
+  "dataset_start": "2020-06-08 11:57",
+  "duration_minutes": 112,
+  "peak_score": 3.418,
+  "top_signals": [
+   {
+    "signal": "dvp_mean",
+    "words": "dryer tower pressure drop",
+    "contribution": 1.723
+   },
+   {
+    "signal": "res_mean",
+    "words": "reservoir pressure",
+    "contribution": 0.577
+   },
+   {
+    "signal": "tp3_mean",
+    "words": "pneumatic panel pressure",
+    "contribution": 0.575
+   }
+  ],
+  "related_failure": null,
+  "similar_alarms": [
+   "A-001",
+   "A-002",
+   "A-003"
+  ]
+ }
+]

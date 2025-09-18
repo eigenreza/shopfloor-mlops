@@ -1,0 +1,12 @@
+{
+ "maintenance": {
+  "rules": 5,
+  "anomaly": 6,
+  "early": 7
+ },
+ "inspection": 1,
+ "prompts": {
+  "assistant_system": 1,
+  "audit_system": 1
+ }
+}

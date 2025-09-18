@@ -1,0 +1,146 @@
+# Lakeflow Jobs. Free Edition limits: at most 5 concurrent job tasks, one active pipeline per
+# type, a daily compute quota. Runs are triggered (not continuous), never overlap
+# (max_concurrent_runs 1), and use serverless compute.
+resources:
+  jobs:
+    hourly:
+      name: sfm-hourly-${var.schema}
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: ${var.hourly_schedule}
+        timezone_id: UTC
+        pause_status: ${var.pause_schedules}
+      environments:
+      - environment_key: sfm
+        spec:
+          client: '2'
+          dependencies:
+          - ../../dist/*.whl
+          - scikit-learn>=1.5
+          - lightgbm>=4.5
+          - mlflow>=3.1
+      - environment_key: dbt
+        spec:
+          client: '2'
+          dependencies:
+          - dbt-databricks>=1.9,<2
+      tasks:
+      - task_key: pipeline
+        pipeline_task:
+          pipeline_id: ${resources.pipelines.telemetry.id}
+      - task_key: features
+        dbt_task:
+          project_directory: ../../dbt
+          warehouse_id: ${var.warehouse_id}
+          catalog: ${var.catalog}
+          schema: ${var.schema}
+          commands:
+          - dbt run --select gold_features
+        environment_key: dbt
+        depends_on:
+        - task_key: pipeline
+      - task_key: score
+        environment_key: sfm
+        python_wheel_task:
+          package_name: shopfloor_mlops
+          entry_point: sfm-score
+          parameters:
+          - --catalog
+          - ${var.catalog}
+          - --schema
+          - ${var.schema}
+          - --role
+          - champion
+        depends_on:
+        - task_key: features
+      - task_key: shadow
+        environment_key: sfm
+        python_wheel_task:
+          package_name: shopfloor_mlops
+          entry_point: sfm-score
+          parameters:
+          - --catalog
+          - ${var.catalog}
+          - --schema
+          - ${var.schema}
+          - --role
+          - challenger
+        depends_on:
+        - task_key: features
+      - task_key: monitor
+        environment_key: sfm
+        python_wheel_task:
+          package_name: shopfloor_mlops
+          entry_point: sfm-monitor
+          parameters:
+          - --catalog
+          - ${var.catalog}
+          - --schema
+          - ${var.schema}
+        depends_on:
+        - task_key: score
+        - task_key: shadow
+    daily:
+      name: sfm-daily-${var.schema}
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: 0 40 4 * * ?
+        timezone_id: UTC
+        pause_status: ${var.pause_schedules}
+      environments:
+      - environment_key: sfm
+        spec:
+          client: '2'
+          dependencies:
+          - ../../dist/*.whl
+          - scikit-learn>=1.5
+          - lightgbm>=4.5
+          - mlflow>=3.1
+      - environment_key: dbt
+        spec:
+          client: '2'
+          dependencies:
+          - dbt-databricks>=1.9,<2
+      tasks:
+      - task_key: marts
+        dbt_task:
+          project_directory: ../../dbt
+          warehouse_id: ${var.warehouse_id}
+          catalog: ${var.catalog}
+          schema: ${var.schema}
+          commands:
+          - dbt build
+          - dbt docs generate
+        environment_key: dbt
+    weekly:
+      name: sfm-weekly-${var.schema}
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: 0 10 3 ? * MON
+        timezone_id: UTC
+        pause_status: ${var.pause_schedules}
+      environments:
+      - environment_key: sfm
+        spec:
+          client: '2'
+          dependencies:
+          - ../../dist/*.whl
+          - scikit-learn>=1.5
+          - lightgbm>=4.5
+          - mlflow>=3.1
+      - environment_key: dbt
+        spec:
+          client: '2'
+          dependencies:
+          - dbt-databricks>=1.9,<2
+      tasks:
+      - task_key: retrain_check
+        environment_key: sfm
+        python_wheel_task:
+          package_name: shopfloor_mlops
+          entry_point: sfm-retrain
+          parameters:
+          - --catalog
+          - ${var.catalog}
+          - --schema
+          - ${var.schema}

@@ -1,0 +1,89 @@
+[
+ {
+  "set": "test2020",
+  "approach": "rules",
+  "failure": "m3-f2",
+  "type": "air_leak",
+  "first_alarm": "2020-05-29 23:25",
+  "top_signals": [
+   "dryer tower pressure drop"
+  ],
+  "consistent": true
+ },
+ {
+  "set": "test2020",
+  "approach": "rules",
+  "failure": "m3-f3",
+  "type": "air_leak",
+  "first_alarm": "2020-06-03 10:17",
+  "top_signals": [
+   "dryer tower pressure drop"
+  ],
+  "consistent": true
+ },
+ {
+  "set": "test2020",
+  "approach": "rules",
+  "failure": "m3-f4",
+  "type": "air_leak",
+  "first_alarm": "2020-07-14 02:45",
+  "top_signals": [
+   "reservoir pressure",
+   "panel pressure",
+   "motor current"
+  ],
+  "consistent": true
+ },
+ {
+  "set": "test2020",
+  "approach": "anomaly",
+  "failure": "m3-f3",
+  "type": "air_leak",
+  "first_alarm": "2020-06-06 19:51",
+  "top_signals": [
+   "compressor pressure",
+   "dryer tower pressure drop",
+   "motor current"
+  ],
+  "consistent": true
+ },
+ {
+  "set": "test2020",
+  "approach": "early",
+  "failure": "m3-f3",
+  "type": "air_leak",
+  "first_alarm": "2020-06-05 13:56",
+  "top_signals": [
+   "dryer tower pressure drop",
+   "panel pressure",
+   "compressor duty (loaded time and starts)"
+  ],
+  "consistent": true
+ },
+ {
+  "set": "test2022",
+  "approach": "rules",
+  "failure": "m2-f1",
+  "type": "air_leak",
+  "first_alarm": "2022-06-04 11:36",
+  "top_signals": [
+   "reservoir pressure",
+   "panel pressure",
+   "oil temperature"
+  ],
+  "consistent": true
+ },
+ {
+  "set": "test2022",
+  "approach": "anomaly",
+  "failure": "m2-f1",
+  "type": "air_leak",
+  "first_alarm": "2022-06-04 11:48",
+  "top_signals": [
+   "motor current",
+   "compressor pressure",
+   "compressor duty (loaded time and starts)"
+  ],
+  "consistent": true
+ }
+]

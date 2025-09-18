@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Inter, Segoe UI, sans-serif" font-size="13" role="img" aria-label="Architecture: the controller and edge gateway on the plant side send telemetry to the IoT hub; a consumer checks and lands it in the lakehouse; pipelines, dbt and models produce scores; the API and the static site show results; Terraform and GitHub Actions deliver everything.">
+  <rect width="960" height="420" fill="#FAFAF9"/>
+  <g fill="#1C1C1A">
+    <text x="20" y="28" font-weight="600">Plant side (simulated)</text>
+    <text x="300" y="28" font-weight="600">Cloud ingestion</text>
+    <text x="560" y="28" font-weight="600">Lakehouse (Databricks)</text>
+    <text x="20" y="300" font-weight="600">Delivery and operations</text>
+  </g>
+  <g fill="#FFFFFF" stroke="#1C1C1A">
+    <rect x="20" y="44" width="200" height="56" rx="6"/>
+    <rect x="20" y="124" width="200" height="56" rx="6"/>
+    <rect x="20" y="204" width="200" height="56" rx="6"/>
+    <rect x="300" y="44" width="200" height="56" rx="6"/>
+    <rect x="300" y="124" width="200" height="56" rx="6"/>
+    <rect x="560" y="44" width="180" height="56" rx="6"/>
+    <rect x="560" y="124" width="180" height="56" rx="6"/>
+    <rect x="560" y="204" width="180" height="56" rx="6"/>
+    <rect x="780" y="44" width="160" height="56" rx="6"/>
+    <rect x="780" y="124" width="160" height="56" rx="6"/>
+    <rect x="780" y="204" width="160" height="56" rx="6"/>
+    <rect x="20" y="316" width="920" height="84" rx="6"/>
+  </g>
+  <g fill="#1C1C1A">
+    <text x="32" y="68" font-weight="600">Controller (OPC UA)</text><text x="32" y="88">replays MetroPT-3 signals</text>
+    <text x="32" y="148" font-weight="600">Edge gateway</text><text x="32" y="168">outbox, minute data, budget</text>
+    <text x="32" y="228" font-weight="600">Historian (TimescaleDB)</text><text x="32" y="248">history before go-live</text>
+    <text x="312" y="68" font-weight="600">IoT hub (Free tier)</text><text x="312" y="88">MQTT, device twin</text>
+    <text x="312" y="148" font-weight="600">Consumer</text><text x="312" y="168">contract, Great Expectations</text>
+    <text x="572" y="68" font-weight="600">Bronze and silver</text><text x="572" y="88">Lakeflow, expectations</text>
+    <text x="572" y="148" font-weight="600">Gold and features</text><text x="572" y="168">dbt models and tests</text>
+    <text x="572" y="228" font-weight="600">Scores and alarms</text><text x="572" y="248">champion, challenger</text>
+    <text x="792" y="68" font-weight="600">API (App Service F1)</text><text x="792" y="88">agents, MCP, fallback</text>
+    <text x="792" y="148" font-weight="600">Site (GitHub Pages)</text><text x="792" y="168">static data, inspection</text>
+    <text x="792" y="228" font-weight="600">Serving endpoint</text><text x="792" y="248">champion on demand</text>
+    <text x="32" y="340">Terraform modules (dev, test, prod) · Databricks Asset Bundles · GitHub Actions CI/CD with a protected prod approval</text>
+    <text x="32" y="362">cost guard (policy as code) · gitleaks, checkov, Trivy, SBOM · Helm on kind · service-level objectives, alerts and runbooks</text>
+    <text x="32" y="384">replay every 15 minutes · pipeline and scoring every hour · site refresh daily · retraining check, drift and audit weekly</text>
+  </g>
+  <g stroke="#57534E" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M120 100 V124"/>
+    <path d="M220 152 H260 V72 H300"/>
+    <path d="M400 100 V124"/>
+    <path d="M500 152 H530 V72 H560"/>
+    <path d="M220 232 H530 V90 H560"/>
+    <path d="M650 100 V124"/>
+    <path d="M650 180 V204"/>
+    <path d="M740 232 H760 V152 H780"/>
+    <path d="M740 232 H780"/>
+    <path d="M860 124 V100"/>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#57534E"/></marker></defs>
+</svg>

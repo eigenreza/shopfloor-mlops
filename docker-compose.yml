@@ -1,0 +1,70 @@
+# Local plant and ingestion stack (dev). The cloud path uses the same images and message format.
+# Usage: SFM_GO_LIVE=2026-12-01T00:00:00Z docker compose up -d
+name: shopfloor-mlops
+
+x-plant: &plant
+  build:
+    context: .
+    dockerfile: deploy/docker/plant.Dockerfile
+  image: shopfloor-mlops/plant:dev
+  restart: unless-stopped
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports: ["${SFM_MQTT_PORT:-18830}:1883"]
+    volumes:
+      - ./deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -t '$$SYS/broker/version' -C 1 -W 3 >/dev/null"]
+      interval: 10s
+      retries: 5
+
+  historian:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: historian
+      POSTGRES_PASSWORD: historian
+      POSTGRES_DB: historian
+    ports: ["${SFM_HISTORIAN_PORT:-25433}:5432"]
+    volumes: [historian-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U historian"]
+      interval: 5s
+      retries: 20
+
+  plc:
+    <<: *plant
+    command: ["python", "-m", "sfm.plant.plc", "--data", "/replay/metropt3_replay.parquet",
+              "--go-live", "${SFM_GO_LIVE:?set SFM_GO_LIVE}", "--endpoint", "opc.tcp://0.0.0.0:4840/plc/"]
+    volumes: ["./data/work/replay:/replay:ro"]
+    ports: ["${SFM_OPCUA_PORT:-4840}:4840"]
+
+  gateway:
+    <<: *plant
+    depends_on: [plc, mqtt]
+    environment:
+      SFM_OPCUA_URL: opc.tcp://plc:4840/plc/
+      SFM_TRANSPORT: mqtt
+      SFM_MQTT_HOST: mqtt
+      SFM_MQTT_PORT: "1883"
+      SFM_GO_LIVE: ${SFM_GO_LIVE}
+      SFM_GATEWAY_STATE: /data/gateway
+    command: ["python", "-m", "sfm.edge.gateway", "--period", "30"]
+    volumes: [gateway-data:/data]
+
+  consumer:
+    <<: *plant
+    depends_on: [mqtt]
+    environment:
+      SFM_MQTT_HOST: mqtt
+      SFM_MQTT_PORT: "1883"
+      SFM_SINK_DIR: /data/volume
+    command: ["python", "-m", "sfm.cloud.consumer", "--source", "mqtt", "--loop", "60"]
+    volumes: ["./data/work/volume:/data/volume"]
+
+volumes:
+  mqtt-data:
+  historian-data:
+  gateway-data:

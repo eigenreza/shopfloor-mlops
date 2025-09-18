@@ -1,0 +1,86 @@
+name: publish
+
+# Daily: builds the site's data and deploys the static site to Pages.
+on:
+  schedule:
+    - cron: "11 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: databricks
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      SFM_GO_LIVE: ${{ vars.SFM_GO_LIVE }}
+      SFM_RUNS_FROM: ${{ vars.SFM_RUNS_FROM }}
+      SFM_VOLUME_PATH: /Volumes/workspace/sfm_prod/raw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: pip install -e ".[cloud,ml,dev]" databricks-sql-connector pillow
+      - uses: databricks/setup-cli@v1.27.0
+      - name: Prepared inputs (scores, features, trained models, gallery images) from the prod volume
+        run: |
+          databricks fs cp dbfs:/Volumes/workspace/sfm_prod/artifacts/site/site-inputs.zip site-inputs.zip
+          unzip -q -o site-inputs.zip && rm site-inputs.zip
+      - name: Live platform state (run log, hourly runs, registry aliases, last delivery)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=data/work/state && mkdir -p $s
+          databricks fs cp dbfs:/Volumes/workspace/sfm_prod/raw/runs/runlog.jsonl $s/cloud_runlog.jsonl || true
+          job=$(databricks jobs list --name sfm-hourly-sfm_prod -o json | jq -r '.[0].job_id')
+          databricks jobs list-runs --job-id "$job" --completed-only --expand-tasks --limit 25 -o json |
+            jq '[.[] | {start_time, tasks: [.tasks[] | {task_key, start_time, end_time, state: {result_state: .state.result_state}}]}]' \
+            > $s/hourly_runs.json || true
+          for m in maintenance_model inspection_model; do
+            databricks registered-models get workspace.sfm_prod.$m --include-aliases -o json |
+              jq '{aliases: [.aliases[] | {alias_name, version_num}]}' > $s/registry_$m.json || true
+          done
+          gh run list -R "${{ github.repository }}" --workflow delivery.yml --status success --limit 1 \
+            --json headSha,updatedAt > $s/delivery.json || true
+      - name: Previous published state (refuse to publish if it cannot be read completely)
+        run: python -m sfm.ops.cloud fetch-published --url https://eigenreza.github.io/shopfloor-mlops/data/ --out web/public/data
+      - name: Build the snapshot
+        run: python -m sfm.ops.publish_site --out web/public/data
+      - name: Check the built data before it is published
+        run: pytest tests/site -q
+      - name: Build the site
+        working-directory: web
+        run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - name: Record failures as alerts
+        if: failure()
+        run: python -m sfm.ops.cloud alert --source publish --run "${{ github.run_id }}" --step build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

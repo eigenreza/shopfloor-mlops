@@ -1,0 +1,51 @@
+{
+ "assumptions": {
+  "cost_unplanned_stop_nok": 40000,
+  "cost_false_callout_nok": 2500,
+  "planning_hours_needed": 2.0
+ },
+ "approaches": {
+  "rules": {
+   "test2020": {
+    "warned_value_nok": 100000.0,
+    "false_alarm_cost_nok": 20000,
+    "counted_weeks": 13.293353,
+    "net_nok_per_year": 312938.3534763577
+   },
+   "test2022": {
+    "warned_value_nok": 20000.0,
+    "false_alarm_cost_nok": 0,
+    "counted_weeks": 10.603175,
+    "net_nok_per_year": 98083.82866452736
+   }
+  },
+  "anomaly": {
+   "test2020": {
+    "warned_value_nok": 20000.0,
+    "false_alarm_cost_nok": 60000,
+    "counted_weeks": 13.293353,
+    "net_nok_per_year": -156469.17673817885
+   },
+   "test2022": {
+    "warned_value_nok": 20000.0,
+    "false_alarm_cost_nok": 0,
+    "counted_weeks": 10.603175,
+    "net_nok_per_year": 98083.82866452736
+   }
+  },
+  "early": {
+   "test2020": {
+    "warned_value_nok": 20000.0,
+    "false_alarm_cost_nok": 10000,
+    "counted_weeks": 13.293353,
+    "net_nok_per_year": 39117.29418454471
+   },
+   "test2022": {
+    "warned_value_nok": 0.0,
+    "false_alarm_cost_nok": 0,
+    "counted_weeks": 10.603175,
+    "net_nok_per_year": 0.0
+   }
+  }
+ }
+}

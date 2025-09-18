@@ -1,0 +1,16 @@
+image:
+  repository: shopfloor-mlops/api
+  tag: dev
+  pullPolicy: IfNotPresent
+replicas: 2
+env:
+  SFM_ALLOWED_ORIGIN: https://eigenreza.github.io
+  SFM_DATA_DIR: /app/sample-data
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: 500m, memory: 768Mi}
+service:
+  port: 80
+strategy:
+  maxUnavailable: 0
+  maxSurge: 1

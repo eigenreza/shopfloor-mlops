@@ -1,0 +1,28 @@
+# Runbook: {{ plant_name }}
+
+One entry per alert type: what it means, how to check, how to fix, how to confirm.
+
+## Data is late
+
+**Means:** the newest clean minute is older than the delivery objective.
+**Check:** the freshness view per stage; the last scheduled runs.
+**Fix:** rerun the late step for the missing date range; every step is idempotent.
+**Confirm:** freshness is back within its limit.
+
+## Batch quarantined
+
+**Means:** messages failed the data contract or a quality check.
+**Check:** the report next to the quarantined file.
+**Fix:** correct the source, or version the contract, then move the messages back to landing.
+**Confirm:** the quality view shows the batch passed.
+
+## Scheduled run failed
+
+**Means:** a scheduled run ended with an error.
+**Check:** the failing step in the run page.
+**Fix:** fix the cause and repair or rerun the run.
+**Confirm:** the next scheduled run succeeds.
+
+## Rollback
+
+Bundle: redeploy the previous version through the delivery workflow. Model: move the `champion` alias back. Prompt: move the `production` alias back.

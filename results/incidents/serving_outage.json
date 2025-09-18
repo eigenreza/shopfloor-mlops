@@ -1,0 +1,39 @@
+{
+ "drill": "serving-endpoint outage",
+ "steps": [
+  {
+   "step": "server up",
+   "at": "2026-11-22T08:15:31.630906+00:00",
+   "http": 200,
+   "source": "serving endpoint",
+   "score": 3.603627,
+   "seconds": 0.15
+  },
+  {
+   "step": "server down",
+   "at": "2026-11-22T08:15:34.248960+00:00",
+   "http": 200,
+   "source": "fallback copy in this service (endpoint unavailable)",
+   "score": 3.603627,
+   "seconds": 2.2
+  },
+  {
+   "step": "server still down",
+   "at": "2026-11-22T08:15:36.312021+00:00",
+   "http": 200,
+   "source": "fallback copy in this service (endpoint unavailable)",
+   "score": 3.603627,
+   "seconds": 2.06
+  },
+  {
+   "step": "server back",
+   "at": "2026-11-22T08:15:48.582035+00:00",
+   "http": 200,
+   "source": "serving endpoint",
+   "score": 3.603627,
+   "seconds": 0.08
+  }
+ ],
+ "requests_failed": 0,
+ "score_difference_fallback_vs_server": 0.0
+}

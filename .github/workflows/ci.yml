@@ -1,0 +1,152 @@
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[plant,cloud,ml,api,dev]" -r requirements/ci.txt
+      - run: ruff check src tests
+      - name: Unit tests
+        run: pytest tests/unit -m "not integration"
+      - name: Generated files are current
+        run: |
+          python -m sfm.lakehouse.pipeline_sql | diff - databricks/pipelines/telemetry.sql
+          python -m sfm.features.sql | diff - dbt/models/gold/gold_features.sql
+      - name: README tables match the result files
+        run: python -m sfm.docs.readme_tables --check
+      - name: Public hygiene scan
+        run: python -m sfm.docs.hygiene
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      historian:
+        image: timescale/timescaledb:latest-pg16
+        env: {POSTGRES_USER: historian, POSTGRES_PASSWORD: historian, POSTGRES_DB: historian}
+        ports: ["25433:5432"]
+        options: --health-cmd "pg_isready -U historian" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: MQTT broker (a service container cannot be given the broker's arguments)
+        run: docker run -d --name mqtt -p 18830:1883 eclipse-mosquitto:2 mosquitto -c /mosquitto-no-auth.conf
+      - run: pip install -e ".[plant,cloud,ml,api,dev]" -r requirements/ci.txt
+      - name: Integration tests on fixtures (OPC UA, gateway, broker, landing, lakehouse, historian)
+        run: pytest tests/integration -m integration
+      - name: Thin path and dbt on DuckDB
+        run: |
+          python -m sfm.skeleton --mqtt-port 18830 --out data/work/site --work data/work/run
+          cd dbt && SFM_LOCAL_LAKEHOUSE=../data/work/run/lakehouse/lakehouse.duckdb dbt build --profiles-dir . --target local
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: {terraform_version: "1.9.8"}
+      - run: terraform fmt -check -recursive infra
+      - name: Validate every root and module
+        run: |
+          for d in infra/modules/* infra/bootstrap infra/envs/*; do
+            (cd "$d" && terraform init -backend=false -input=false >/dev/null && terraform validate)
+          done
+      - uses: terraform-linters/setup-tflint@v4
+      - run: tflint --chdir infra --recursive
+      - name: Cost guard policy tests
+        run: docker run --rm -v "$PWD/infra/policy:/project" -w /project openpolicyagent/conftest:v0.56.0 verify --policy .
+      - name: checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          framework: terraform
+          config_file: infra/.checkov.yml
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source /repo --config /repo/.gitleaks.toml --redact --no-banner
+      - name: Trivy (repository and Helm chart)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig,secret
+          skip-dirs: examples
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: web}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20", cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run check:size
+      - run: npm run check:contrast
+      - name: Accessibility on every tab (axe-core)
+        run: npx playwright install --with-deps chromium && npm run check:a11y
+
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[api,dev]" -r requirements/agents.txt
+      - name: Assistant evaluation on recorded responses
+        run: python -m sfm.agents.evaluate && python -m sfm.agents.gate
+      - name: Audit agent on recorded response (sample plant)
+        run: python -m sfm.audit.agent --repo examples/sample-plant --name sample-plant --replay && python -m sfm.audit.gate
+
+  kubernetes:
+    runs-on: ubuntu-latest
+    needs: [python]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: |
+          mkdir -p models
+          docker build -f deploy/docker/api.Dockerfile -t shopfloor-mlops/api:ci .
+          docker tag shopfloor-mlops/api:ci shopfloor-mlops/api:ci2
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with: {image: "shopfloor-mlops/api:ci", format: spdx-json, artifact-name: sbom-api.spdx.json}
+      - name: Trivy image scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with: {image-ref: "shopfloor-mlops/api:ci", severity: "HIGH,CRITICAL", exit-code: "1", ignore-unfixed: true}
+      - uses: helm/kind-action@v1
+        with: {cluster_name: sfm}
+      - name: Install, roll out an update, roll back
+        run: |
+          kind load docker-image shopfloor-mlops/api:ci shopfloor-mlops/api:ci2 --name sfm
+          helm install api deploy/helm/sfm-api --set image.tag=ci --wait --timeout 180s
+          kubectl rollout status deploy/api
+          helm upgrade api deploy/helm/sfm-api --set image.tag=ci2 --wait --timeout 180s
+          kubectl rollout status deploy/api
+          test "$(kubectl get deploy api -o jsonpath='{.spec.template.spec.containers[0].image}')" = "shopfloor-mlops/api:ci2"
+          helm rollback api 1 --wait --timeout 180s
+          test "$(kubectl get deploy api -o jsonpath='{.spec.template.spec.containers[0].image}')" = "shopfloor-mlops/api:ci"
+          kubectl run probe --rm -i --restart=Never --image=curlimages/curl:8.10.1 -- curl -sf http://api/health

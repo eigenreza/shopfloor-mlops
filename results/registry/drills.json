@@ -1,0 +1,13 @@
+{
+ "model": {
+  "mistaken": 3,
+  "rolled_back_to": 1,
+  "serving_alias_now": 1
+ },
+ "prompt": {
+  "candidate": 2,
+  "rolled_back_to": 1,
+  "loaded_version_now": 1
+ },
+ "passed": true
+}

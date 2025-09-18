@@ -1,0 +1,342 @@
+{
+ "set": "test2020",
+ "scoring_number": 1,
+ "rescore_reason": null,
+ "code_version": "src-59a085bda6ab",
+ "minutes": 145814,
+ "period": [
+  "2020-05-01 12:33",
+  "2020-09-01 03:59"
+ ],
+ "approaches": {
+  "rules": {
+   "failures_warned": 3,
+   "failures_total": 3,
+   "warned_text": "3 of 3",
+   "median_lead_time_hours": 35.75,
+   "false_alarms": 8,
+   "counted_weeks": 13.293353,
+   "false_alarms_per_week": 0.601805,
+   "alarm_minutes": 2044,
+   "alarm_minutes_per_week": 153.761054,
+   "share_in_alarm": 0.015254,
+   "per_failure": [
+    {
+     "id": "m3-f2",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2020-05-29 23:25:00",
+     "lead_time_hours": 0.083333
+    },
+    {
+     "id": "m3-f3",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2020-06-03 10:17:00",
+     "lead_time_hours": 47.716667
+    },
+    {
+     "id": "m3-f4",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2020-07-14 02:45:00",
+     "lead_time_hours": 35.75
+    }
+   ],
+   "display_name": "Rules",
+   "threshold": 1.136215,
+   "false_alarms_per_week_interval_95": [
+    0.228748,
+    1.182588
+   ],
+   "alarms": [
+    {
+     "start": "2020-05-10 23:09",
+     "end": "2020-05-10 23:13"
+    },
+    {
+     "start": "2020-05-13 13:57",
+     "end": "2020-05-14 01:17"
+    },
+    {
+     "start": "2020-05-18 05:04",
+     "end": "2020-05-18 05:20"
+    },
+    {
+     "start": "2020-05-19 02:24",
+     "end": "2020-05-19 02:40"
+    },
+    {
+     "start": "2020-05-19 22:32",
+     "end": "2020-05-20 19:48"
+    },
+    {
+     "start": "2020-05-29 23:25",
+     "end": "2020-05-30 05:53"
+    },
+    {
+     "start": "2020-06-03 10:17",
+     "end": "2020-06-03 11:08"
+    },
+    {
+     "start": "2020-06-05 09:59",
+     "end": "2020-06-06 15:55"
+    },
+    {
+     "start": "2020-06-06 19:51",
+     "end": "2020-06-07 14:19"
+    },
+    {
+     "start": "2020-06-08 11:57",
+     "end": "2020-06-08 13:48"
+    },
+    {
+     "start": "2020-07-08 18:01",
+     "end": "2020-07-08 18:13"
+    },
+    {
+     "start": "2020-07-14 02:45",
+     "end": "2020-07-14 02:50"
+    },
+    {
+     "start": "2020-07-17 04:45",
+     "end": "2020-07-17 05:29"
+    },
+    {
+     "start": "2020-07-31 02:07",
+     "end": "2020-07-31 02:09"
+    }
+   ]
+  },
+  "anomaly": {
+   "failures_warned": 1,
+   "failures_total": 3,
+   "warned_text": "1 of 3",
+   "median_lead_time_hours": -33.85,
+   "false_alarms": 24,
+   "counted_weeks": 13.293353,
+   "false_alarms_per_week": 1.805414,
+   "alarm_minutes": 313,
+   "alarm_minutes_per_week": 23.545602,
+   "share_in_alarm": 0.002336,
+   "per_failure": [
+    {
+     "id": "m3-f2",
+     "type": "air_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    },
+    {
+     "id": "m3-f3",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2020-06-06 19:51:00",
+     "lead_time_hours": -33.85
+    },
+    {
+     "id": "m3-f4",
+     "type": "air_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    }
+   ],
+   "display_name": "Anomaly model",
+   "threshold": 0.682019,
+   "false_alarms_per_week_interval_95": [
+    1.252924,
+    2.406942
+   ],
+   "alarms": [
+    {
+     "start": "2020-05-01 21:35",
+     "end": "2020-05-01 21:44"
+    },
+    {
+     "start": "2020-05-10 22:57",
+     "end": "2020-05-10 23:13"
+    },
+    {
+     "start": "2020-05-17 23:19",
+     "end": "2020-05-17 23:24"
+    },
+    {
+     "start": "2020-05-20 23:04",
+     "end": "2020-05-20 23:04"
+    },
+    {
+     "start": "2020-05-21 06:04",
+     "end": "2020-05-21 06:08"
+    },
+    {
+     "start": "2020-05-25 01:23",
+     "end": "2020-05-25 01:25"
+    },
+    {
+     "start": "2020-05-26 06:10",
+     "end": "2020-05-26 06:13"
+    },
+    {
+     "start": "2020-06-06 19:51",
+     "end": "2020-06-06 20:36"
+    },
+    {
+     "start": "2020-06-07 03:14",
+     "end": "2020-06-07 03:24"
+    },
+    {
+     "start": "2020-06-08 11:57",
+     "end": "2020-06-08 13:58"
+    },
+    {
+     "start": "2020-06-17 21:24",
+     "end": "2020-06-17 21:28"
+    },
+    {
+     "start": "2020-06-18 05:06",
+     "end": "2020-06-18 05:13"
+    },
+    {
+     "start": "2020-06-28 23:16",
+     "end": "2020-06-28 23:24"
+    },
+    {
+     "start": "2020-07-06 15:35",
+     "end": "2020-07-06 15:42"
+    },
+    {
+     "start": "2020-07-11 05:45",
+     "end": "2020-07-11 05:47"
+    },
+    {
+     "start": "2020-07-17 04:45",
+     "end": "2020-07-17 05:30"
+    },
+    {
+     "start": "2020-07-22 10:51",
+     "end": "2020-07-22 13:03"
+    },
+    {
+     "start": "2020-07-24 01:09",
+     "end": "2020-07-24 01:14"
+    },
+    {
+     "start": "2020-07-27 03:45",
+     "end": "2020-07-27 03:50"
+    },
+    {
+     "start": "2020-07-31 06:06",
+     "end": "2020-07-31 06:11"
+    },
+    {
+     "start": "2020-08-03 09:10",
+     "end": "2020-08-03 09:18"
+    },
+    {
+     "start": "2020-08-05 08:32",
+     "end": "2020-08-05 08:41"
+    },
+    {
+     "start": "2020-08-12 00:42",
+     "end": "2020-08-12 00:46"
+    },
+    {
+     "start": "2020-08-15 00:33",
+     "end": "2020-08-15 00:37"
+    },
+    {
+     "start": "2020-08-16 03:00",
+     "end": "2020-08-16 03:02"
+    },
+    {
+     "start": "2020-08-17 01:44",
+     "end": "2020-08-17 01:49"
+    },
+    {
+     "start": "2020-08-23 19:00",
+     "end": "2020-08-23 19:01"
+    }
+   ]
+  },
+  "early": {
+   "failures_warned": 1,
+   "failures_total": 3,
+   "warned_text": "1 of 3",
+   "median_lead_time_hours": -3.933333,
+   "false_alarms": 4,
+   "counted_weeks": 13.293353,
+   "false_alarms_per_week": 0.300902,
+   "alarm_minutes": 4369,
+   "alarm_minutes_per_week": 328.660492,
+   "share_in_alarm": 0.032605,
+   "per_failure": [
+    {
+     "id": "m3-f2",
+     "type": "air_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    },
+    {
+     "id": "m3-f3",
+     "type": "air_leak",
+     "warned": true,
+     "first_alarm": "2020-06-05 13:56:00",
+     "lead_time_hours": -3.933333
+    },
+    {
+     "id": "m3-f4",
+     "type": "air_leak",
+     "warned": false,
+     "first_alarm": null,
+     "lead_time_hours": null
+    }
+   ],
+   "display_name": "Early warning",
+   "threshold": 0.989553,
+   "false_alarms_per_week_interval_95": [
+    0.076509,
+    0.638841
+   ],
+   "alarms": [
+    {
+     "start": "2020-05-13 17:22",
+     "end": "2020-05-14 01:17"
+    },
+    {
+     "start": "2020-05-19 23:56",
+     "end": "2020-05-20 19:48"
+    },
+    {
+     "start": "2020-05-26 13:21",
+     "end": "2020-05-28 03:16"
+    },
+    {
+     "start": "2020-06-05 13:56",
+     "end": "2020-06-06 08:41"
+    },
+    {
+     "start": "2020-06-06 10:07",
+     "end": "2020-06-06 12:12"
+    },
+    {
+     "start": "2020-06-06 13:30",
+     "end": "2020-06-06 14:14"
+    },
+    {
+     "start": "2020-06-06 23:49",
+     "end": "2020-06-07 07:44"
+    },
+    {
+     "start": "2020-06-07 13:21",
+     "end": "2020-06-07 14:19"
+    },
+    {
+     "start": "2020-06-12 05:56",
+     "end": "2020-06-12 17:06"
+    }
+   ]
+  }
+ }
+}

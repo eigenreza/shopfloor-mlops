@@ -1,0 +1,99 @@
+{
+ "image_auroc": 0.8952,
+ "pixel_aupro_0.3": 0.854518,
+ "thresholds": {
+  "fewer_misses": {
+   "label": "Fewer misses",
+   "alpha": 0.1,
+   "threshold": 2.268864,
+   "k": 82,
+   "n": 90,
+   "reason": null
+  },
+  "balanced": {
+   "label": "Balanced",
+   "alpha": 0.05,
+   "threshold": 2.400766,
+   "k": 87,
+   "n": 90,
+   "reason": null
+  },
+  "fewer_false_rejects": {
+   "label": "Fewer false rejects",
+   "alpha": 0.01,
+   "threshold": null,
+   "k": 91,
+   "n": 90,
+   "reason": "needs at least 99 good calibration images, has 90"
+  }
+ },
+ "settings": {
+  "fewer_misses": {
+   "false_reject_rate": {
+    "estimate": 0.16,
+    "interval_95": [
+     0.06,
+     0.26
+    ],
+    "count": 8,
+    "of": 50
+   },
+   "miss_rate": {
+    "estimate": 0.27,
+    "interval_95": [
+     0.18,
+     0.36
+    ],
+    "count": 27,
+    "of": 100
+   },
+   "sent_to_review": {
+    "count": 0,
+    "of": 150
+   }
+  },
+  "balanced": {
+   "false_reject_rate": {
+    "estimate": 0.08,
+    "interval_95": [
+     0.02,
+     0.16
+    ],
+    "count": 4,
+    "of": 50
+   },
+   "miss_rate": {
+    "estimate": 0.37,
+    "interval_95": [
+     0.28,
+     0.46
+    ],
+    "count": 37,
+    "of": 100
+   },
+   "sent_to_review": {
+    "count": 14,
+    "of": 150
+   }
+  }
+ },
+ "cpu_seconds_per_image_pytorch": 0.104448,
+ "counts": {
+  "fit_good": 360,
+  "calibration_good": 90,
+  "test_good": 50,
+  "test_defective": 100
+ },
+ "bank": {
+  "vectors": 4000,
+  "dim": 128,
+  "bytes": 2048000,
+  "sha256": "683b2a0d4c3468bf510e228b6a72e7023ab71e841fad8f7a02a8237f8c21960b",
+  "build_seconds": 56.801002
+ },
+ "reference": {
+  "description": "no projection (384 numbers per patch), 10000-vector bank",
+  "image_auroc": 0.946,
+  "pixel_aupro_0.3": 0.905211
+ }
+}

@@ -1,0 +1,37 @@
+"""The project's own tests: the data contract and the cost guard are in place."""
+
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = json.loads((ROOT / "contracts" / "telemetry.v1.schema.json").read_text())
+SIGNALS = [{% for s in analog_signals.split(',') %}"{{ s.split(':')[0].strip() }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+
+
+def sample(**over):
+    m = {"v": 1, "dev": "{{ machines.split(',')[0].strip() }}", "seq": 1, "t": "2026-01-01T00:00:00Z",
+         "a": {s: [1.0, 0.5, 1.5, 1.2] for s in SIGNALS}}
+    m.update(over)
+    return m
+
+
+def test_valid_message_passes():
+    assert not list(Draft202012Validator(SCHEMA).iter_errors(sample()))
+
+
+def test_unknown_device_is_rejected():
+    assert list(Draft202012Validator(SCHEMA).iter_errors(sample(dev="unknown-machine")))
+
+
+def test_unknown_signal_is_rejected():
+    m = sample()
+    m["a"]["not_a_signal"] = [1, 1, 1, 1]
+    assert list(Draft202012Validator(SCHEMA).iter_errors(m))
+
+
+def test_cost_guard_and_runbook_present():
+    assert (ROOT / "infra" / "policy" / "cost_guard.rego").exists()
+    assert (ROOT / "infra" / "policy" / "cost_guard_test.rego").exists()
+    assert (ROOT / "docs" / "runbook.md").exists()

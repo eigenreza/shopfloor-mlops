@@ -1,0 +1,7 @@
+{
+ "test_period": "2018-10-01 to 2018-12-31",
+ "slots": 8831,
+ "mae_kwh_per_15min": 9.679394427117508,
+ "mae_same_slot_last_week": 12.943859132601064,
+ "band_10_90_coverage": 0.7022987204167138
+}

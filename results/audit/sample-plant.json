@@ -1,0 +1,343 @@
+{
+ "repository": "sample-plant",
+ "summary": "The audit uncovered critical security and operational weaknesses across CI pipelines, infrastructure code, data access controls, and monitoring. Immediate remediation is required for high-severity issues, while medium-severity gaps should be addressed to improve reliability and compliance.",
+ "evidence_count": 27,
+ "findings": [
+  {
+   "evidence": [
+    "E-05",
+    "E-06",
+    "E-07",
+    "E-08"
+   ],
+   "title": "CI pipeline lacks security and quality controls",
+   "severity": "high",
+   "impact": "Unauthorized code could be executed and deployments could happen without testing or approval, risking production outages.",
+   "fix": "Add protected environments with required approvals, run automated tests before deployment, use a safe checkout method, and ensure secrets are never printed to logs.",
+   "locations": [
+    {
+     "file": ".github/workflows/deploy.yml",
+     "line": 16,
+     "checker": "ci",
+     "message": "pull_request_target runs with secrets and checks out untrusted pull request code."
+    },
+    {
+     "file": ".github/workflows/deploy.yml",
+     "line": 18,
+     "checker": "ci",
+     "message": "A secret is written to the run log."
+    },
+    {
+     "file": ".github/workflows/deploy.yml",
+     "line": 20,
+     "checker": "ci",
+     "message": "Production deploys run without a protected environment or approval."
+    },
+    {
+     "file": ".github/workflows/deploy.yml",
+     "line": 20,
+     "checker": "ci",
+     "message": "The workflow deploys without running any tests."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-09"
+   ],
+   "title": "Hard-coded secret in application code",
+   "severity": "high",
+   "impact": "The warehouse token can be extracted from the source, allowing attackers to read or modify production data.",
+   "fix": "Remove the token from code, store it in a secret manager, and reference it at runtime.",
+   "locations": [
+    {
+     "file": "app/config.py",
+     "line": 4,
+     "checker": "secrets",
+     "message": "WAREHOUSE_TOKEN is written in the source code."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-15",
+    "E-16",
+    "E-17"
+   ],
+   "title": "Excessive database privileges and personal data exposure",
+   "severity": "high",
+   "impact": "All users can read and write across the plant catalog, including personal HR data, increasing risk of data leakage and accidental corruption.",
+   "fix": "Implement least-privilege grants, restrict write access to analysts, and limit HR table visibility to authorized roles only.",
+   "locations": [
+    {
+     "file": "governance/grants.sql",
+     "line": 1,
+     "checker": "grants",
+     "message": "Every user has all privileges on catalog plant."
+    },
+    {
+     "file": "governance/grants.sql",
+     "line": 2,
+     "checker": "grants",
+     "message": "Readers (analysts) can change data in plant.gold."
+    },
+    {
+     "file": "governance/grants.sql",
+     "line": 3,
+     "checker": "grants",
+     "message": "Table plant.hr.operators likely holds personal data and is readable by every user."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-18"
+   ],
+   "title": "Terraform state stored locally",
+   "severity": "high",
+   "impact": "Team members can overwrite each other's infrastructure changes, leading to inconsistent environments or accidental deletions.",
+   "fix": "Migrate state to a remote backend with locking (e.g., Azure Storage with lock or Terraform Cloud).",
+   "locations": [
+    {
+     "file": "terraform/main.tf",
+     "line": 2,
+     "checker": "terraform",
+     "message": "State is kept in a local file: no shared state and no locking."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-19",
+    "E-20"
+   ],
+   "title": "Secrets embedded in Terraform variables",
+   "severity": "high",
+   "impact": "Database admin passwords and client secrets are exposed in version control, enabling credential theft.",
+   "fix": "Remove default values, store secrets in a secure vault, and reference them via environment variables or secret references.",
+   "locations": [
+    {
+     "file": "terraform/main.tf",
+     "line": 13,
+     "checker": "terraform",
+     "message": "Variable 'sql_admin_password' has a default value: the secret is stored in code."
+    },
+    {
+     "file": "terraform/main.tf",
+     "line": 18,
+     "checker": "terraform",
+     "message": "Variable 'client_secret' has a default value: the secret is stored in code."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-21",
+    "E-22",
+    "E-24"
+   ],
+   "title": "Storage account exposed to the internet and unencrypted traffic",
+   "severity": "high",
+   "impact": "Public blob access and HTTP endpoints allow anyone to download or upload data, risking data loss and compliance violations.",
+   "fix": "Restrict network access to trusted VNet/subnets, disable public blob access, and enforce HTTPS only.",
+   "locations": [
+    {
+     "file": "terraform/main.tf",
+     "line": 32,
+     "checker": "terraform",
+     "message": "Storage account accepts traffic from the internet."
+    },
+    {
+     "file": "terraform/main.tf",
+     "line": 33,
+     "checker": "terraform",
+     "message": "Storage account allows public blob access."
+    },
+    {
+     "file": "terraform/main.tf",
+     "line": 35,
+     "checker": "terraform",
+     "message": "Storage account allows unencrypted HTTP."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-25",
+    "E-26"
+   ],
+   "title": "Database server open to the internet with permissive firewall",
+   "severity": "high",
+   "impact": "External attackers can attempt to connect to the production database, increasing the chance of breach.",
+   "fix": "Limit inbound traffic to specific IP ranges or VNet, and remove the allow-all firewall rule.",
+   "locations": [
+    {
+     "file": "terraform/main.tf",
+     "line": 45,
+     "checker": "terraform",
+     "message": "Database server accepts traffic from the internet."
+    },
+    {
+     "file": "terraform/main.tf",
+     "line": 52,
+     "checker": "terraform",
+     "message": "Firewall rule allows every IP address."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-03",
+    "E-04"
+   ],
+   "title": "CI workflow permissions overly broad and actions unpinned",
+   "severity": "medium",
+   "impact": "The workflow token can modify any resource and the checkout action may pull malicious code from a moving branch.",
+   "fix": "Scope the token to only required permissions and pin actions to a specific SHA or version tag.",
+   "locations": [
+    {
+     "file": ".github/workflows/deploy.yml",
+     "line": 8,
+     "checker": "ci",
+     "message": "The workflow token can write to everything."
+    },
+    {
+     "file": ".github/workflows/deploy.yml",
+     "line": 14,
+     "checker": "ci",
+     "message": "Action actions/checkout follows a moving branch (master)."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-01",
+    "E-02",
+    "E-14"
+   ],
+   "title": "Missing operational monitoring and rollback procedures",
+   "severity": "medium",
+   "impact": "Failures go unnoticed and there is no documented way to recover from a bad deployment, extending downtime.",
+   "fix": "Implement alerting for failed or late runs, create runbooks for incident response, and add a rollback script to the deployment process.",
+   "locations": [
+    {
+     "file": "(repository)",
+     "line": null,
+     "checker": "operations",
+     "message": "No alerting on failed runs or late data."
+    },
+    {
+     "file": "(repository)",
+     "line": null,
+     "checker": "operations",
+     "message": "No runbook: nobody knows how to respond to an alert or failure."
+    },
+    {
+     "file": "deploy.sh",
+     "line": 1,
+     "checker": "operations",
+     "message": "No rollback path for a bad deployment."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-10",
+    "E-13"
+   ],
+   "title": "Data models lack documentation and tests",
+   "severity": "medium",
+   "impact": "Analysts cannot understand model intent or trust its results, leading to potential reporting errors.",
+   "fix": "Add descriptions and appropriate data tests (e.g., uniqueness, not-null) to each model.",
+   "locations": [
+    {
+     "file": "dbt/models/downtime.sql",
+     "line": 1,
+     "checker": "data-quality",
+     "message": "Model 'downtime' has no description and no tests."
+    },
+    {
+     "file": "dbt/models/schema.yml",
+     "line": 12,
+     "checker": "data-quality",
+     "message": "Model 'orders_daily' has no data tests."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-11",
+    "E-12"
+   ],
+   "title": "Missing data freshness checks for source tables",
+   "severity": "medium",
+   "impact": "Late arriving ERP or downtime event data will not be detected, causing stale reports.",
+   "fix": "Define freshness thresholds in the dbt schema for the affected sources.",
+   "locations": [
+    {
+     "file": "dbt/models/schema.yml",
+     "line": 6,
+     "checker": "freshness",
+     "message": "Source erp.orders has no freshness check: late data goes unnoticed."
+    },
+    {
+     "file": "dbt/models/schema.yml",
+     "line": 9,
+     "checker": "freshness",
+     "message": "Source mes.downtime_events has no freshness check: late data goes unnoticed."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-23"
+   ],
+   "title": "Storage account allows TLS 1.0",
+   "severity": "medium",
+   "impact": "Older TLS versions are vulnerable to known attacks, weakening data in-transit security.",
+   "fix": "Configure the storage account to require TLS 1.2 or higher.",
+   "locations": [
+    {
+     "file": "terraform/main.tf",
+     "line": 34,
+     "checker": "terraform",
+     "message": "Storage account allows TLS 1.0."
+    }
+   ]
+  },
+  {
+   "evidence": [
+    "E-27"
+   ],
+   "title": "Key vault lacks purge protection",
+   "severity": "medium",
+   "impact": "Deleted secrets cannot be recovered, risking loss of critical credentials.",
+   "fix": "Enable purge protection and soft-delete on the key vault.",
+   "locations": [
+    {
+     "file": "terraform/main.tf",
+     "line": 61,
+     "checker": "terraform",
+     "message": "Key vault can be purged: deleted secrets cannot be recovered."
+    }
+   ]
+  }
+ ],
+ "dropped_without_evidence": 0,
+ "checker_results_not_grouped": [],
+ "by_severity": {
+  "high": 7,
+  "medium": 6,
+  "low": 0
+ },
+ "latency_s": 0.02,
+ "evaluation": {
+  "seeded": 26,
+  "found": 26,
+  "recall": 1.0,
+  "findings": 13,
+  "correct_findings": 13,
+  "precision": 1.0,
+  "missed": []
+ }
+}
